@@ -30,4 +30,4 @@ Until then it is in the public domain:
 
 The Commission's own documents, which every entry links to, remain the Commission's.
 
-Contact: daniel.esposito@gmail.com
+Contact: daniel.desposito@gmail.com
