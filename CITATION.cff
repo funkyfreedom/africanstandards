@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this data, please cite it as below. It is in the public domain (CC0), so citing is a courtesy, not a requirement."
+title: "African Standards: an index of the African Commission on Human and Peoples' Rights documentation and its standard-setting work"
+type: dataset
+authors:
+  - family-names: "D'Esposito"
+    given-names: "Daniele"
+url: "https://africanstandards.org"
+repository-code: "https://github.com/funkyfreedom/africanstandards"
+license: CC0-1.0
+date-released: "2026-11-27"
+keywords:
+  - African Commission on Human and Peoples' Rights
+  - ACHPR
+  - human rights
+  - African Union
+  - standards
+  - recommendations

@@ -9,5 +9,5 @@ setTimeout(async()=>{
  w.document.querySelector('#hq').value='death penalty'; w.document.querySelector('#hs').dispatchEvent(new w.Event('submit',{cancelable:true}));
  await new Promise(r=>setTimeout(r,100)); console.log(w.location.hash, $('.sshead h1')?.textContent, $('#cnt')?.textContent);
  for (const h of ['standards','sh-0','c-GM','about','inventory','topics']) { await go(h); console.log(h, $('h1')?.textContent); }
- fs.writeFileSync('/tmp/home.html', w.document.documentElement.outerHTML);
+ fs.writeFileSync(require('path').join(require('os').tmpdir(),'home.html'), w.document.documentElement.outerHTML);
 },500);

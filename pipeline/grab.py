@@ -1,9 +1,11 @@
+"""Merge Apify PDF-text exports into text/fullpdf/store.json.
+Usage: python3 pipeline/grab.py export1.json [export2.json ...]
+"""
 import json,glob,os,sys
 store='text/fullpdf/store.json'
 S=json.load(open(store)) if os.path.exists(store) else {}
 n0=len(S)
-for f in glob.glob('/tmp/claude-tool-results/*/mcp-Apify-get-dataset-items-*.txt'):
-    if os.path.getmtime(f) < 1795773000 - 0: pass
+for f in sys.argv[1:]:
     try: t=json.load(open(f))[0]['text']
     except Exception: continue
     try:

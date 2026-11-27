@@ -1,5 +1,5 @@
 import json, re, os, collections, unicodedata
-os.chdir('/home/claude/achpr')
+# Run from the working folder that holds site/ (this repository), text/ and audit/.
 S = json.load(open('site/standards.json')); L = json.load(open('site/library.json'))
 T = [t['n'] for t in L['types']]
 def nz(s): return re.sub(r'[^a-z0-9]', '', unicodedata.normalize('NFD', (s or '').lower()).encode('ascii', 'ignore').decode())

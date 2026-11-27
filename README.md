@@ -14,7 +14,9 @@ This is not an official ACHPR or African Union site. Every entry links back to t
 - `africa.js` / `africa.json`: the map outlines. `flags/`: state flags.
 - The **Documentation gaps** page (`#missing`, linked in the footer) lists what the record should hold and does not, for the Commission's archive: items named in the activity reports but not online, pages on achpr.au.int with no document attached, unreadable files and addresses that returned an error. It downloads as one CSV.
 - `inventory.csv`: activity-report items checked against what is published online.
-- `pipeline/`: the Python and Node scripts used to tag documents and extract recommendations. The scraped texts themselves are not in the repository.
+- `pipeline/`: the Python and Node scripts used to tag documents and extract recommendations, with a [guide to what each one does](pipeline/README.md). The scraped texts themselves are not in the repository.
+- `INTEGRITY.md`: the data checks and what they found.
+- `CITATION.cff`: how to cite the data.
 
 ## Hosting
 

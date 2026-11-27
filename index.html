@@ -330,7 +330,7 @@ function mapSvg(highlight) {
     return `<circle class="hit" cx="${x}" cy="${y}" r="${r}" data-hit="${a2}" aria-hidden="true"></circle><text class="isl-l" x="${tx}" y="${ty}" text-anchor="${anchor}">${esc(short)}</text>`; }).join('');
   const islPaths = paths.split('</path>').filter((p) => / class="isl/.test(p)).map((p) => p + '</path>').join('');
   const mainPaths = paths.split('</path>').filter((p) => p && !/ class="isl/.test(p)).map((p) => p + '</path>').join('');
-  return { svg: `<svg viewBox="0 0 800 800" role="img" aria-label="Map of Africa">${mainPaths}${isl}${islPaths}</svg>`, counts };
+  return { svg: `<svg viewBox="0 0 800 800" role="group" aria-label="Map of Africa: select a state">${mainPaths}${isl}${islPaths}</svg>`, counts };
 }
 function wireMap(box, counts) {
   const tip = document.createElement('div'); tip.className = 'tip'; box.appendChild(tip);
@@ -384,7 +384,7 @@ function home() {
    <div class="sec-h"><div><div class="eyebrow dk">The documentation</div><h2 style="margin:0">Discover the record behind the standards</h2></div><a href="#explore">Super search</a></div>
    <div class="chips" style="margin-bottom:18px">${Object.entries(tyCount).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([k, n]) => `<a class="chip" href="#y-${k}">${esc(L.types[k].n)} <em>${num(n)}</em></a>`).join('')}</div>
    <div class="sec-h"><h3>Browse by topic</h3><a href="#topics">All topics and themes</a></div>
-   <div class="chips">${topT.map(([t, i]) => `<a class="tag ${t.o ? 'of' : 'nw'}" style="font-size:14px;padding:6px 14px" href="#t-${i}">${esc(t.n)} <em style="font-style:normal;opacity:.7">${num(t.cnt)}</em></a>`).join('')}</div>
+   <div class="chips">${topT.map(([t, i]) => `<a class="tag ${t.o ? 'of' : 'nw'}" style="font-size:14px;padding:6px 14px" href="#t-${i}">${esc(t.n)} <em style="font-style:normal;font-weight:500">${num(t.cnt)}</em></a>`).join('')}</div>
    <div class="sec-h"><h3>Special mechanisms</h3><a href="#mechanisms">All mechanisms</a></div>
    <div class="grid">${L.mechs.map((m, i) => `<a class="tile" href="#m-${i}"><div><b>${esc(m.n)}</b><span>${num(m.cnt || 0)} documents</span></div></a>`).join('')}</div>
    <div class="sec-h"><h3>Sessions through time</h3><a href="#sessions">All sessions</a></div>
@@ -675,7 +675,7 @@ function timeline(R, MS, opts = {}) {
   const vbTop = -Math.max(0, (maxLane - 1) * 16);
   const yrs = Object.keys(by).map(Number).sort((p, q) => p - q);
   const table = `<details class="tlt"><summary>Show the figures as a table</summary><div class="tblw"><table><caption class="sr">Recommendations per year by kind of document</caption><thead><tr><th scope="col">Year</th>${SG.map(([n]) => `<th scope="col">${n}</th>`).join('')}<th scope="col">Total</th><th scope="col">Standards adopted</th></tr></thead><tbody>${yrs.map((y) => `<tr><th scope="row">${y}</th>${by[y].map((v) => `<td>${v || ''}</td>`).join('')}<td><b>${by[y].reduce((p, q) => p + q, 0)}</b></td><td>${MS.filter((m) => m[0] === y).map((m) => esc(m[1])).join('; ')}</td></tr>`).join('')}</tbody></table></div></details>`;
-  return `<div class="tlwrap"><svg class="tl" viewBox="0 ${vbTop} ${W} ${base + 26 - vbTop}" role="img" aria-label="Chart: recommendations per year from ${y0} to ${y1}, with gold markers for the ${MS.length} standards adopted. The figures are in the table below the chart.">${g}</svg></div><p class="note swipe" aria-hidden="true">Swipe the chart sideways to see every year.</p>
+  return `<div class="tlwrap" tabindex="0" role="region" aria-label="Timeline of recommendations, scrolls sideways on small screens"><svg class="tl" viewBox="0 ${vbTop} ${W} ${base + 26 - vbTop}" role="img" aria-label="Chart: recommendations per year from ${y0} to ${y1}, with gold markers for the ${MS.length} standards adopted. The figures are in the table below the chart.">${g}</svg></div><p class="note swipe" aria-hidden="true">Swipe the chart sideways to see every year.</p>
   <div class="legend">${SG.map(([n, , c], gi) => `<button class="lg ${sstate.ty.has(gi) ? 'on' : ''}" data-sty="${gi}"><i style="background:${c}"></i>${n}</button>`).join('')}<span class="lg"><i class="dia"></i>Standard adopted</span></div>${table}`;
 }
 function stdRows(R, MS) {
