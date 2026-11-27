@@ -234,6 +234,18 @@ footer .credit{color:#e3efe6;border-top:1px solid rgba(255,255,255,.15);padding-
 details.gd{border:1px solid var(--line);border-radius:var(--r);padding:4px 16px;margin:10px 0;background:var(--bg)}details.gd summary{cursor:pointer;list-style:revert;padding:8px 0}details.gd summary h3{display:inline;margin:0}
 .gr{display:grid;grid-template-columns:110px 26px minmax(0,1fr) 48px;gap:10px;align-items:start;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px}.gr .ref{font-weight:700;font-size:13px;color:var(--g2)}.gr .links{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;margin-top:4px}
 @media(max-width:560px){.gr{grid-template-columns:minmax(0,1fr) 40px}.gr>span:nth-child(2){display:none}.gr .ref{grid-column:1/-1}}
+
+/* phone header: one row, menu drops down */
+@media(max-width:980px){
+ .mast .wrap{flex-wrap:nowrap!important;position:relative;gap:8px;padding:8px 12px}
+ .brand{flex:1 1 auto;min-width:0;gap:8px}.brand span{min-width:0;overflow:hidden}.brand b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:17px}
+ .brand img{width:32px;height:32px}
+ .ssm{flex:none;min-height:40px!important;padding:0 14px!important;font-size:14px!important}
+ .menu{flex:none;min-height:40px;min-width:40px;width:40px;padding:0;border-radius:12px;font-size:17px}
+ nav.top{position:absolute;top:100%;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 14px 24px -16px rgba(8,40,20,.35);padding:6px 12px 12px;margin:0;z-index:30}
+}
+@media(max-width:400px){.brand b{font-size:15.5px}.ssm{padding:0 11px!important;font-size:13px!important}.brand img{width:28px;height:28px}}
+@media(max-width:330px){.brand span{display:none}}
 </style>
 </head>
 <body>
