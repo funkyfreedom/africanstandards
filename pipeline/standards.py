@@ -328,3 +328,17 @@ COURT = re.compile(r"\bregistrar\b|\bthe court shall\b|rules of court|upon the i
 _good5 = good
 def good(r, title):
     return _good5(r, title) and not COURT.search(r['t'][:300])
+
+# fifth audit pass: narrative lines that slipped through
+NARR5 = re.compile(r"^\W*(?:minister\b|on the [\w\s]{2,30}(?:he|she) said|(?:he|she|they|we|i) (?:said|noted|explained|stated|provided|informed|added|indicated)\b|i provided|it should (?:as well )?be noted|it is our view|the conference recogni[sz]es|the commission considered the|it was (?:agreed|noted|observed)|the (?:minister|chairperson|commissioner|president|delegation|participants?) (?:dilated|said|noted|explained|informed|indicated|stated))", re.I)
+UPHEAD = re.compile(r"^\W*(?:[A-Z]{3,}[\s,;:-]+){4,}")
+_good6 = good
+def good(r, title):
+    if not _good6(r, title): return False
+    first = r['t'].split(' … ')[0]
+    if NARR5.match(first) or UPHEAD.match(r['t']): return False
+    if re.search(r"\b(?:he|she) (?:said|noted|explained|informed)\b", first[:160], re.I) and not re.search(r"recommend|urge|should|calls? (?:up)?on", first[:200], re.I): return False
+    return True
+_good7 = good
+def good(r, title):
+    return _good7(r, title) and not re.search(r"available at\s*:?|https?://|www\.", r['t'], re.I)

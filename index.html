@@ -227,6 +227,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 
 footer .note{color:#b9d0c0}footer .note a{color:#fff}
 [hidden]{display:none!important}
+
+time .dnote{display:block;font-size:11.5px;line-height:1.35;color:var(--mute);font-weight:400;margin-top:4px;max-width:14ch}time .dnote.up{color:var(--gold2);font-weight:700}
 </style>
 </head>
 <body>
@@ -263,6 +265,7 @@ const fmtDate = (d) => { if (!d) return ''; const [y, m, dd] = d.split('-'); ret
 const num = (n) => n.toLocaleString('en-GB');
 const href = (u) => /^https?:/.test(u || '') ? u : SITE + (u || '');
 const flag = (a2, cls = 'flag') => a2 ? `<img class="${cls}" src="flags/${esc(a2)}.svg" alt="" loading="lazy">` : '';
+const TODAY = new Date().toISOString().slice(0, 10);
 const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 
 function docRow(d) {
@@ -275,7 +278,7 @@ function docRow(d) {
   const tps = (state.tsrc !== 'f' ? (d.tp || []).map((i) => `<a class="tag of" href="#t-${i}" title="Tag applied by the Commission">${esc(L.topics[i].n)}</a>`) : []).concat(state.tsrc !== 'o' ? (d.tn || []).map((i) => `<a class="tag nw" href="#t-${i}" title="Topic found in the full text by this index">${esc(L.topics[i].n)}</a>`) : []).join('');
   const pdfs = (d.p || []).slice(0, 4).map(([p, lab]) => `<a class="pdf" href="${esc(href(p))}" target="_blank" rel="noopener">PDF${lab ? ' · ' + esc(lab) : ''}</a>`).join('');
   const page = d.src === 'dl' ? 'Digital Library page' : 'ACHPR page';
-  return `<article class="entry"><time>${esc(fmtDate(d.d))}</time><div>
+  return `<article class="entry"><time>${d.dy != null ? `${d.dy || 'Year unclear'}<small class="dnote">${d.dy ? 'Year from the ' + (d.dyw.startsWith('resolution') ? 'resolution number' : 'session that adopted it') : 'The site date is earlier than the report itself'}. Site date: ${esc(fmtDate(d.d))}</small>` : esc(fmtDate(d.d))}${(d.d || '') > TODAY ? '<small class="dnote up">Upcoming</small>' : ''}</time><div>
   <h4><a href="${esc(href(d.u))}" target="_blank" rel="noopener">${esc(d.t)}</a></h4>
   <div class="meta"><a class="tag ty" href="#y-${d.ty}">${esc(ty.n)}</a>${d.src === 'dl' ? '<span class="tag dl" title="Not on achpr.au.int; published in the ACHPR Digital Library">ACHPR Digital Library</span>' : ''}${d.o ? `<span class="tag oc">${esc(d.o)}</span>` : ''}${cs}${ss ? `<span>${ss}</span>` : ''}${ms ? `<span>${ms}</span>` : ''}</div>
   ${ths || tps ? `<div class="meta" style="margin-top:6px">${ths}${tps}</div>` : ''}
@@ -331,7 +334,7 @@ function wireMap(box, counts) {
 
 function home() {
   const { svg, counts } = mapSvg();
-  const latest = [...L.docs].sort((a, b) => (b.d || '').localeCompare(a.d || '')).slice(0, 6);
+  const latest = [...L.docs].filter((d) => (d.d || '') <= TODAY).sort((a, b) => (b.d || '').localeCompare(a.d || '')).slice(0, 6);
   const tyCount = {}; L.docs.forEach((d) => (tyCount[d.ty] = (tyCount[d.ty] || 0) + 1));
   const miss = (L.inv || []).filter((r) => r[5] === 'Missing').length;
   const topT = L.topics.map((t, i) => [t, i]).filter(([t]) => t.cnt).sort((a, b) => b[0].cnt - a[0].cnt).slice(0, 14);
@@ -350,7 +353,7 @@ function home() {
   <div class="glass mapbox" id="map">${svg}<div class="legend"><span>Fewer</span><i style="background:#2a6a40"></i><i style="background:#3a8f56"></i><i style="background:#5db67a"></i><i style="background:#9be0b0"></i><span>More documents about the state · click one</span></div></div>
   </div></section>
   <section class="band"><div class="wrap">
-   <div class="card tlcard"><div class="sec-h" style="margin-top:0"><div><div class="eyebrow dk">Standard setting, 1988 to today</div><h2 style="margin:0">How the standards grew</h2></div><a href="#standards">All the standards</a></div>
+   <div class="card tlcard"><div class="sec-h" style="margin-top:0"><div><div class="eyebrow dk">Standard setting, ${Math.min(...R.map((r) => r[10]).filter(Boolean))} to today</div><h2 style="margin:0">How the standards grew</h2></div><a href="#standards">All the standards</a></div>
    <p class="note" style="margin-top:0">Bars: recommendations made each year, by kind of document. Line: the running total. Gold markers: the year each guideline, general comment, declaration or set of principles was adopted.</p>
    ${timeline(R, MS, { cum: true })}
    <details class="msd2"><summary>The ${MS.length} standards, year by year</summary>${msList(MS).replace(/<div class="sec-h">.*?<\/div>/, '')}</details></div>
@@ -381,7 +384,7 @@ function facetCounts(docs, key) {
   return c;
 }
 const FACETS = [['ty', 'Document type'], ['c', 'State'], ['th', 'Theme'], ['tp', 'Topic'], ['s', 'Session'], ['m', 'Special mechanism'], ['v', 'Hosted in'], ['y', 'Year'], ['l', 'Language'], ['src', 'Source']];
-function valsOf(d, k) { if (k === 'src') return [d.src || 'site']; return k === 'ty' ? [String(d.ty)] : k === 'y' ? [(d.d || '').slice(0, 4)].filter(Boolean) : k === 'c' ? statesOf(d) : k === 'tp' ? topicsOf(d) : (d[k] || []); }
+function valsOf(d, k) { if (k === 'src') return [d.src || 'site']; return k === 'ty' ? [String(d.ty)] : k === 'y' ? [d.dy != null ? (d.dy ? String(d.dy) : '') : (d.d || '').slice(0, 4)].filter(Boolean) : k === 'c' ? statesOf(d) : k === 'tp' ? topicsOf(d) : (d[k] || []); }
 const label = (k, v) => k === 'ty' ? L.types[v].n : k === 'c' ? L.countries[v]?.n || v : k === 's' ? L.sessions[v].n : k === 'm' ? L.mechs[v].n : k === 'tp' ? L.topics[v].n : k === 'th' ? L.themes[v].n : k === 'l' ? (L.langs[v] || v) : k === 'v' ? (L.countries[v]?.n || v) : k === 'src' ? (v === 'dl' ? 'ACHPR Digital Library' : 'achpr.au.int') : v;
 function match(d, skip) {
   for (const [k] of FACETS) {
@@ -493,7 +496,7 @@ function countriesPage() {
   const counts = {}; L.docs.forEach((d) => (d.c || []).forEach((a) => (counts[a] = (counts[a] || 0) + 1)));
   const af = Object.keys(MAP).sort((a, b) => L.countries[a].n.localeCompare(L.countries[b].n));
   const { svg, counts: c2 } = mapSvg();
-  return head('', 'States parties', '<p>The 55 member states of the African Union, with every document in the record that names them.</p>') +
+  return head('', 'Member states', `<p>The ${Object.keys(MAP).length} member states of the African Union, with every document in the record that names them. All of them except Morocco are parties to the African Charter.</p>`) +
   `<section class="band"><div class="wrap herogrid"><div class="grid">${af.map((a) => `<a class="tile" href="#c-${a}">${flag(a)}<div><b>${esc(L.countries[a].n)}</b><span>${num(counts[a] || 0)} documents</span></div></a>`).join('')}</div><div class="card mapbox" id="map">${svg}</div></div></section>`;
 }
 function sessionsPage() {
@@ -542,6 +545,8 @@ function aboutPage() {
   <p>The Commission also publishes a curated <a href="https://achpr-library.uwazi.io/" target="_blank" rel="noopener">Digital Library</a>, built on Uwazi with HURIDOCS. Its ${num((L.meta.dl || {}).total || 1132)} entries were compared one by one with this record. ${num(L.docs.filter((d) => d.src === 'dl').length)} documents that are not on achpr.au.int were added from it, marked with a blue "ACHPR Digital Library" tag, and many existing entries gained a PDF, a session or an outcome from it.</p>
   <h3>Topics and themes</h3>
   <p>Topics merge two sources. Gold topics are tags the Commission uses, kept as published, minus catch-alls such as "Charter", "Right" or "Announcements" that apply to almost everything. Topics with a dashed green border were found by this index in the full text, such as COVID-19, internet shutdowns, child marriage or the Tigray conflict. A toggle shows one source or both. Themes are a broader layer of ${L.themes.length} subjects drawn from the Charter and the mechanisms' mandates.</p>
+  <h3>How the data was checked</h3>
+  <p>Every recommendation in the standard-setting section was checked by script against the full text of its source document: each one appears there word for word, apart from repaired line breaks and broken ligatures in a few badly converted PDFs. Duplicates that appear in more than one document are shown once. A recommendation that cites a text which did not yet exist was traced back to its document's date; where the date on achpr.au.int was wrong (for example a 2018 concluding observation dated 1998), the year was taken from the resolution number or the session that adopted it, and the entry says so next to the site's own date. The adoption year of each of the ${STD.ms.length} standards was checked in the documents themselves; ${STD.ms.filter((m) => !m[6]).length} of them show the year given on achpr.au.int because no document states it. Session dates were checked against how the documents cite them, and two were corrected. Country tags were checked against the text of every document.</p>
   <h3>Inventory</h3>
   <p>The <a href="#inventory">inventory</a> compares what the activity reports say the Commission did with what is published online, and can be downloaded as a spreadsheet.</p>
   <h3>What is in the record</h3>${typeBars(L.docs)}
@@ -554,7 +559,7 @@ function gapsPage() {
   `<section class="band"><div class="wrap" style="max-width:900px"><p>The crawler visited every numbered page of the Commission's site. The addresses below returned an error instead of a page. Most are probably numbers that were deleted or never published, but this has not been checked one by one, so some documents may be missing from the record.</p>
   <div class="sec-h"><h3>Document pages <span class="note">(${num(nodes.length)})</span></h3></div>${list(nodes)}
   <div class="sec-h"><h3>Taxonomy pages <span class="note">(${num(terms.length)})</span></h3></div>${list(terms)}
-  <p>A second attempt to read these addresses was made on ${esc(L.meta.built)}, but achpr.au.int now turns away automated visitors, so it could not be completed. Ten decisions on communications that were missing from the site were found in the Commission's own Digital Library instead, and are now in the record.</p>
+  <p>A second attempt to read these addresses was made on ${esc(L.meta.built)}, but achpr.au.int now turns away automated visitors, so it could not be completed. ${num(L.docs.filter((d) => d.src === 'dl' && L.types[d.ty].n === 'Decisions on Communications').length)} decisions on communications that are not on the site were found in the Commission's own Digital Library instead, and are now in the record.</p>
   <p class="note" style="margin-top:20px">Also left out on purpose: videos, photos, commissioner profiles and the NGO and NHRI directories.</p></div></section>`;
 }
 const INV_ST = { 'Missing': 'miss', 'In the ACHPR Digital Library': 'dlk', 'In the library': 'ok', 'Only a press release or statement': 'part', 'No decision text expected': 'na' };
@@ -571,7 +576,7 @@ function inventoryPage() {
   `<section class="band"><div class="wrap">
   <div class="sumgrid">${kinds.map((k) => `<div class="sum"><h4>${esc(k)}s</h4>${sts.filter((s) => by[k][s]).map((s) => `<div><span class="st ${INV_ST[s]}">${esc(s)}</span><b>${num(by[k][s])}</b></div>`).join('')}</div>`).join('')}</div>
   <div class="card" style="margin:8px 0 22px;padding:16px 20px"><p style="margin:0 0 6px"><b>How to read it.</b> "Missing" means the activity report names the item but no matching decision, report or resolution could be found on the Commission's site or in the <a href="https://achpr-library.uwazi.io/" target="_blank" rel="noopener">ACHPR Digital Library</a>. "In the ACHPR Digital Library" means it is not on achpr.au.int but the Commission's Digital Library, built with HURIDOCS, holds it; those rows link there. Some may sit under a different title, or be published only inside an activity report. Each row links to the activity reports that mention it, so it can be checked.</p>
-  <p class="note" style="margin:0">The reports from 2009 onwards were read most closely; older reports list items less consistently. Resolutions are checked against the numbered series (1 to 681). The outcome shown for communications is the heading the item appears under in the report.</p></div>
+  <p class="note" style="margin:0">The reports from 2009 onwards were read most closely; older reports list items less consistently. Resolutions are checked against the numbered series (1 to ${Math.max(...L.docs.filter((d) => L.types[d.ty].n === 'Adopted Resolutions').flatMap((d) => [...d.t.matchAll(/Res\.?\s*(\d{1,3})/gi)].map((m) => +m[1])))}). The outcome shown for communications is the heading the item appears under in the report.</p></div>
   <div class="bar" style="justify-content:space-between"><div class="chips" id="ik">${kinds.map((k) => `<button class="chip ${state.inv.k.has(k) ? 'on' : ''}" data-ik="${esc(k)}">${esc(k)}s</button>`).join('')}</div>
   <div class="bar" style="margin:0"><button class="btn gold" id="icsv">Download this list (CSV)</button><button class="btn ghost" id="icsvall">Full inventory (CSV)</button></div></div>
   <div class="bar"><div class="chips">${sts.map((s) => `<button class="chip ${state.inv.st.has(s) ? 'on' : ''}" data-ist="${esc(s)}">${esc(s)}</button>`).join('')}</div></div>
@@ -663,7 +668,7 @@ function stdRows(R, MS) {
   return `<div class="stdt">${rows.map((s) => { const p = per[s] || {}; const mx = Math.max(1, ...Object.values(p));
     const ticks = Object.entries(p).map(([y, v]) => `<circle cx="${((y - y0) / (y1 - y0)) * (W - 8) + 4}" cy="11" r="${1.6 + 4.4 * Math.sqrt(v / mx)}"/>`).join('');
     const ad = adopt[s] ? `<rect class="ad" x="${((adopt[s] - y0) / (y1 - y0)) * (W - 8) + 1}" y="4" width="6" height="6" transform="rotate(45 ${((adopt[s] - y0) / (y1 - y0)) * (W - 8) + 4} 7)"/>` : '';
-    return `<button class="stdr ${sstate.std.has(s) ? 'on' : ''}" data-sstd="${s}"><span class="nm">${esc(shortStd(STD.std[s]))}</span><span class="ct">${num(c[s])}</span><span class="fy">${first[s] ? 'since ' + first[s] : ''}</span><svg viewBox="0 0 ${W} 22" class="strip">${ad}${ticks}</svg></button>`; }).join('')}
+    return `<button class="stdr ${sstate.std.has(s) ? 'on' : ''}" data-sstd="${s}"><span class="nm">${esc(shortStd(STD.std[s]))}</span><span class="ct">${num(c[s])}</span><span class="fy">${first[s] ? 'first cited ' + first[s] : ''}</span><svg viewBox="0 0 ${W} 22" class="strip">${ad}${ticks}</svg></button>`; }).join('')}
     <div class="stdr axisrow"><span></span><span></span><span></span><span class="axl"><span>1988</span><span>2007</span><span>2026</span></span></div></div>`;
 }
 function chipsBlock(R) {
@@ -690,7 +695,7 @@ function recItem(r) {
 }
 function msList(MS) {
   if (!MS.length) return '';
-  return `<div class="sec-h"><h3>Standards adopted</h3><span class="note">The numbers match the gold markers on the timeline</span></div><ol class="msl2">${MS.map((m, j) => `<li><span class="n">${j + 1}</span><span class="y">${m[0]}</span><a href="${esc(href(L.docs[m[2]].u))}" target="_blank" rel="noopener">${esc(m[1])}</a></li>`).join('')}</ol>`;
+  return `<div class="sec-h"><h3>Standards adopted</h3><span class="note">The numbers match the gold markers on the timeline</span></div>${MS.some((m) => !m[6]) ? '<p class="note" style="margin:-6px 0 10px">* Year as published on achpr.au.int: no document in the record states when it was adopted.</p>' : ''}<ol class="msl2">${MS.map((m, j) => `<li><span class="n">${j + 1}</span><span class="y">${m[0]}${m[6] ? '' : '<sup title="Year as published on achpr.au.int; no document states the adoption year">*</sup>'}</span><a href="${esc(href(L.docs[m[2]].u))}" target="_blank" rel="noopener">${esc(m[1])}</a></li>`).join('')}</ol>`;
 }
 function stdPage(kind, i) {
   if (!needStd()) return stdLoading();
@@ -751,7 +756,7 @@ function standardsPage() {
   const tpc = {}; R.forEach((r) => r[9].forEach((t) => (tpc[t] = (tpc[t] || 0) + 1)));
   const tps = Object.keys(tpc).map(Number).filter((t) => tpc[t] >= 15).sort((a, b) => tpc[b] - tpc[a]).slice(0, 48);
   const sub = `<p>Over almost forty years the Commission has told states, the African Union and others what the African Charter requires of them. This section gathers those recommendations from the full text of its documents, sorts them by subject, and shows when each body of standards took written form.</p>`;
-  const kv = `<div class="kv"><div><b>${num(R.length)}</b><span>recommendations</span></div><div><b>${num(docs)}</b><span>documents</span></div><div><b>${STD.ms.length}</b><span>standards adopted since 1989</span></div></div>`;
+  const kv = `<div class="kv"><div><b>${num(R.length)}</b><span>recommendations</span></div><div><b>${num(docs)}</b><span>documents</span></div><div><b>${STD.ms.length}</b><span>standards adopted since ${Math.min(...STD.ms.map((m) => m[0]))}</span></div></div>`;
   return head('', 'Standard setting', sub, kv) + `<section class="band"><div class="wrap">
   <div class="card tlcard"><div class="sec-h" style="margin-top:0"><h2>Four decades of standards</h2><span class="note">Bars: recommendations per year across all subjects. Gold markers: guidelines, general comments, declarations and principles adopted by the Commission.</span></div>${timeline(R, STD.ms.slice().sort((a, b) => a[0] - b[0]))}${msList(STD.ms.slice().sort((a, b) => a[0] - b[0]))}</div>
   <div class="sec-h"><h2>By theme</h2><span class="note">Each page shows what was recommended, to whom, and on which texts</span></div>
