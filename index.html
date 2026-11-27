@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>African Standards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: grateful, exact, archival; a public record presented with care.
+   IDEA: a modern register of a treaty body: search first, then browse.
+   COLOUR and TYPE: AU green field, gold accents, clean white paper; Plus Jakarta Sans titles, Inter text. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#08170f);--paper:light-dark(#f3f6f1,#0e2318);--paper2:light-dark(#e9f0e7,#13301f);--ink:light-dark(#0c1f14,#eaf2ec);--mute:light-dark(#536758,#a5b9ab);
+--g:#167a3e;--g2:light-dark(#0e5a2c,#3fb06d);--deep:#08391c;--gold:#e0ae2a;--gold2:light-dark(#9a700a,#f0c656);--goldbg:light-dark(#fdf4dc,#2c2510);--line:light-dark(#dde6dc,#1f3a2a);
+--m0:light-dark(#e7efe6,#15301f);--m1:light-dark(#bcdcc4,#1c4a2e);--m2:light-dark(#7cc095,#26703f);--m3:light-dark(#36a05f,#36a05f);--m4:light-dark(#0e6a31,#6fd197);
+--r:16px;--sh:0 1px 2px rgba(8,40,20,.06),0 12px 32px -18px rgba(8,40,20,.35)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--g2);text-underline-offset:3px}
+h1,h2,h3{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:800;letter-spacing:-.025em;line-height:1.06;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,60px)}h2{font-size:clamp(24px,2.6vw,34px)}h3{font-size:19px;letter-spacing:-.01em}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+header.mast{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.mast .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;padding:10px max(5vw,16px)}
+.brand{display:flex;gap:10px;align-items:center;color:var(--ink);text-decoration:none}
+.brand i{width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 25%,transparent);flex:none}
+.brand b{font:800 19px "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em;display:block;line-height:1.1}.brand small{font-size:12px;color:var(--mute);display:block}
+nav.top{display:flex;flex-wrap:wrap;gap:2px;margin-left:auto}
+nav.top a{color:var(--ink);text-decoration:none;padding:8px 13px;border-radius:999px;font-weight:500;font-size:15px;min-height:40px;display:flex;align-items:center}
+nav.top a:hover{background:var(--paper)}nav.top a.on{background:var(--g);color:#fff}
+.hero{background:radial-gradient(900px 500px at 85% 10%,color-mix(in srgb,var(--gold) 28%,transparent),transparent 60%),radial-gradient(700px 600px at 0% 100%,#0f5a2c,transparent 70%),var(--deep);color:#fff}
+.herogrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero .eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.hero .lede{color:#d4e6d9}
+.lede{font-size:18px;color:var(--mute);max-width:62ch}
+.glass{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:clamp(12px,2vw,24px)}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,2.4vw,28px);box-shadow:var(--sh)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:26px 0 18px}
+.stat{border-left:2px solid var(--gold);padding-left:12px}.stat b{display:block;font:800 clamp(24px,2.8vw,34px)/1.1 "Plus Jakarta Sans",sans-serif}.stat span{font-size:13px;color:#c2d8c8}
+.search{display:flex;gap:6px;margin:8px 0;padding:6px;background:var(--bg);border:1px solid var(--line);border-radius:999px;box-shadow:var(--sh)}
+.search input{border:0!important;background:transparent!important;box-shadow:none}
+input[type=search],select{font:16px Inter,sans-serif;padding:10px 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);min-height:46px;width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,path:focus-visible,circle:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.search:focus-within{outline:3px solid var(--gold);outline-offset:2px}.search input:focus-visible{outline:0}
+button,.btn{font:600 15px Inter,sans-serif;background:var(--g);color:#fff;border:0;border-radius:999px;padding:0 20px;min-height:46px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+button:hover,.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--g2);border:1.5px solid var(--line)}.btn.gold{background:var(--gold);color:#1b1503}
+.mapbox{position:relative}.mapbox svg{width:100%;height:auto;display:block}
+.mapbox [data-a]{fill:var(--m0);stroke:var(--bg);stroke-width:.8;cursor:pointer;transition:fill .15s}
+.hero .mapbox [data-a]{stroke:var(--deep)}
+.mapbox [data-l="1"]{fill:var(--m1)}.mapbox [data-l="2"]{fill:var(--m2)}.mapbox [data-l="3"]{fill:var(--m3)}.mapbox [data-l="4"]{fill:var(--m4)}
+.hero .mapbox [data-l="0"]{fill:#1d4a2e}.hero .mapbox [data-l="1"]{fill:#2a6a40}.hero .mapbox [data-l="2"]{fill:#3a8f56}.hero .mapbox [data-l="3"]{fill:#5db67a}.hero .mapbox [data-l="4"]{fill:#9be0b0}
+.mapbox [data-a]:hover,.mapbox [data-a].hi{fill:var(--gold)!important}
+.mapbox path.isl{stroke:var(--gold);stroke-width:1.2;stroke-linejoin:round}.mapbox circle.hit{fill:transparent;stroke:none;cursor:pointer}.mapbox .isl-l{font:600 13px Inter,sans-serif;fill:var(--mute);pointer-events:none}.hero .isl-l{fill:#c2d8c8}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 10px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-130%);opacity:0;transition:opacity .1s}
+.legend{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mute);flex-wrap:wrap;margin-top:8px}.legend i{width:22px;height:8px;border-radius:4px;display:inline-block}.hero .legend{color:#c2d8c8}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;gap:6px;align-items:center;padding:6px 14px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font:500 14px Inter,sans-serif;color:var(--ink);text-decoration:none;min-height:36px;cursor:pointer}
+.chip:hover{border-color:var(--g)}.chip em{font-style:normal;color:var(--mute);font-size:13px}.chip.on{background:var(--g);color:#fff;border-color:var(--g)}.chip.on em{color:#d8eadc}
+.hero .chip{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff}.hero .chip em{color:#c2d8c8}
+.seg{display:inline-flex;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{background:transparent;color:var(--ink);min-height:36px;padding:0 14px;font-weight:500;font-size:14px}.seg button.on{background:var(--bg);color:var(--g2);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.switch{display:inline-flex;gap:10px;align-items:center;font-size:14px;cursor:pointer;background:none;color:var(--ink);padding:0;min-height:40px;font-weight:500}
+.switch i{width:40px;height:24px;border-radius:12px;background:var(--line);position:relative;flex:none;transition:background .15s}.switch i::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3);transition:left .15s}
+.switch[aria-checked=true] i{background:var(--g)}.switch[aria-checked=true] i::after{left:19px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.tile{display:flex;gap:12px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r);text-decoration:none;color:var(--ink);background:var(--bg);min-height:68px;transition:border-color .15s,transform .15s,box-shadow .15s}
+.tile:hover{border-color:var(--g);transform:translateY(-1px);box-shadow:var(--sh)}.tile b{display:block;font-weight:600;line-height:1.3}.tile span{font-size:13px;color:var(--mute)}
+.tile.new{border-style:dashed}
+.flag{width:36px;height:27px;border-radius:4px;object-fit:cover;box-shadow:0 0 0 1px rgba(0,0,0,.12);flex:none;background:var(--paper)}
+.flag.big{width:128px;height:96px;border-radius:10px;box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+.paper{background:var(--paper)}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:40px 0 14px}
+.sec-h h2,.sec-h h3{margin:0}.sec-h a{font-size:14px;font-weight:600}
+.sec-h h3::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--gold);margin-right:10px;vertical-align:1px}
+.entry{padding:16px 18px;margin:0 0 10px;border:1px solid var(--line);border-radius:var(--r);display:grid;grid-template-columns:98px minmax(0,1fr);gap:4px 18px;background:var(--bg)}
+.entry:hover{border-color:color-mix(in srgb,var(--g) 45%,var(--line))}
+.entry time{font-size:13px;color:var(--mute);padding-top:3px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.entry h4{margin:0 0 6px;font:600 16.5px/1.4 Inter,sans-serif}.entry h4 a{color:var(--ink);text-decoration:none}.entry h4 a:hover{color:var(--g2);text-decoration:underline}
+.entry p{margin:6px 0;color:var(--mute);font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:13px;color:var(--mute);align-items:center}
+.meta a{color:var(--mute)}.meta a:hover{color:var(--g2)}
+.tag{border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;gap:5px;line-height:1.5}
+.tag.ty{background:var(--g);color:#fff!important}
+.tag.th{background:var(--paper2);color:var(--ink)!important}
+.tag.of{background:var(--goldbg);color:var(--gold2)!important;border:1px solid color-mix(in srgb,var(--gold) 45%,transparent)}
+.tag.nw{background:transparent;color:var(--g2)!important;border:1px dashed var(--g2)}
+.tag.dl{background:light-dark(#e8eefb,#16243d);color:light-dark(#24508f,#9fbcf0)!important;border:1px solid light-dark(#c9d7f3,#2b3f66)}
+.st.dlk{background:light-dark(#e8eefb,#16243d);color:light-dark(#24508f,#9fbcf0)}
+.host{background:linear-gradient(180deg,var(--goldbg),transparent);border-top:1px solid color-mix(in srgb,var(--gold) 40%,transparent)}
+.host h2::before{content:'';display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--gold);margin-right:12px;vertical-align:4px}
+details.grp{border:1px solid var(--line);border-radius:14px;padding:10px 16px;margin:8px 0;background:var(--bg)}details.grp summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;align-items:center}
+.tag.oc{background:var(--paper);color:var(--ink)!important;border:1px solid var(--line)}
+.cty{display:inline-flex;align-items:center;gap:5px;color:var(--ink)!important;font-weight:500;text-decoration:none}
+.cty.also{color:var(--mute)!important;font-weight:400;font-style:italic}
+.mini{width:20px;height:15px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.links a{font-size:13px;font-weight:600;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.links a.pdf{background:var(--g);color:#fff;border-color:var(--g)}
+.key{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--mute)}
+.explore{display:grid;grid-template-columns:290px minmax(0,1fr);gap:32px;align-items:start}
+.facets{position:sticky;top:74px;max-height:calc(100vh - 90px);overflow:auto;padding-right:6px}
+.facet{border-bottom:1px solid var(--line);padding:10px 0}.facet summary{font-weight:700;cursor:pointer;min-height:36px;display:flex;align-items:center;font-family:"Plus Jakarta Sans",sans-serif}
+.facet .opts{max-height:260px;overflow:auto;display:grid;gap:2px;margin-top:6px}
+.opt{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;border-radius:8px;cursor:pointer;font-size:14px;text-align:left;background:none;color:var(--ink);min-height:34px;border:0;font-weight:400;width:100%}
+.opt:hover{background:var(--paper);filter:none}.opt.on{background:var(--g);color:#fff}.opt em{font-style:normal;color:var(--mute);font-size:13px}.opt.on em{color:#d8eadc}
+.opt .dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:1px}.dot.of{background:var(--gold)}.dot.nw{border:1.5px dashed var(--g2)}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.count{font:800 24px "Plus Jakarta Sans",sans-serif}
+.crumbs{font-size:14px;color:#c2d8c8;margin-bottom:8px}.crumbs a{color:#fff}
+.pagehead{background:radial-gradient(700px 400px at 90% 0%,color-mix(in srgb,var(--gold) 24%,transparent),transparent 60%),var(--deep);color:#fff}.pagehead p{color:#d4e6d9;max-width:70ch;margin:.3em 0}
+.pagehead .wrap{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:18px}
+.kv div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px 14px}.kv b{display:block;font:800 24px "Plus Jakarta Sans",sans-serif}.kv span{font-size:13px;color:#c2d8c8}
+.bars .r{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr) 52px;gap:10px;align-items:center;font-size:14px;padding:4px 0}
+.bars .r i{display:block;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--g),var(--m3))}.bars .r span:last-child{text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
+.timeline{display:flex;gap:3px;align-items:flex-end;height:130px;overflow-x:auto;padding-bottom:4px}
+.timeline a{flex:1 0 9px;background:var(--m2);border-radius:3px 3px 0 0;min-width:9px}.timeline a:hover{background:var(--gold)}
+.note{font-size:13px;color:var(--mute)}
+.inv{display:grid;gap:8px}
+.invr{display:grid;grid-template-columns:110px 90px minmax(0,1fr) auto;gap:6px 16px;align-items:start;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.invr .ref{font:700 15px "Plus Jakarta Sans",sans-serif;font-variant-numeric:tabular-nums}.invr .k{font-size:13px;color:var(--mute)}
+.invr b{font-weight:600;display:block;line-height:1.4}
+.st{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.st.miss{background:#fde8e4;color:#9a2a17}.st.ok{background:var(--paper2);color:var(--g2)}.st.part{background:var(--goldbg);color:var(--gold2)}.st.na{background:var(--paper);color:var(--mute)}
+:root:where([data-theme=dark]) .st.miss{background:#3a1710;color:#ffb4a5}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .st.miss{background:#3a1710;color:#ffb4a5}}
+.sumgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:18px 0}
+.sum{border:1px solid var(--line);border-radius:var(--r);padding:16px;background:var(--bg)}.sum h4{margin:0 0 8px;font:700 16px "Plus Jakarta Sans",sans-serif}.sum div{display:flex;justify-content:space-between;font-size:14px;padding:2px 0}
+footer{background:var(--deep);color:#c2d8c8;font-size:14px}footer a{color:#fff}footer b{color:#fff}
+.empty{padding:40px;text-align:center;color:var(--mute)}
+.more{margin:18px auto;display:flex}
+#loading{padding:80px;text-align:center;color:var(--mute)}
+@media(max-width:900px){.herogrid,.explore{grid-template-columns:minmax(0,1fr)}.facets{position:static;max-height:none}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.entry{grid-template-columns:minmax(0,1fr)}.bars .r{grid-template-columns:minmax(0,120px) minmax(0,1fr) 40px}nav.top{margin-left:0}.flag.big{width:84px;height:63px}.invr{grid-template-columns:minmax(0,1fr) auto}.invr .k{grid-column:1}.brand small{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* standard setting */
+.tlcard{margin-bottom:24px}.tl{width:100%;height:auto;display:block;margin-top:6px}
+.tl .gl{stroke:var(--line);stroke-width:1}.tl .ax{font:500 11px Inter,sans-serif;fill:var(--mute)}
+.tl .yhit{cursor:pointer}.tl .yhit:hover{fill:color-mix(in srgb,var(--gold) 14%,transparent)}.tl .ysel{fill:none;stroke:var(--gold2);stroke-width:2;rx:3}
+.tl .msl{stroke:var(--gold);stroke-width:1;stroke-dasharray:2 3;opacity:.7}
+.tl .msd rect{fill:var(--gold);stroke:var(--bg);stroke-width:1.5}.tl .msd text{font:800 9px Inter,sans-serif;fill:#3a2a00}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px}
+.legend .lg{background:none;color:var(--ink);min-height:30px;padding:0 6px;font:500 13px Inter,sans-serif;display:inline-flex;align-items:center;gap:7px;border-radius:8px}
+.legend button.lg.on{background:var(--paper2);font-weight:700}.legend .lg i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.legend .lg i.dia{background:var(--gold);transform:rotate(45deg);width:10px;height:10px;border-radius:1px}
+ol.msl2{list-style:none;padding:0;margin:0;columns:2 360px;column-gap:28px}
+ol.msl2 li{break-inside:avoid;display:grid;grid-template-columns:24px 44px 1fr;gap:8px;align-items:baseline;padding:5px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+ol.msl2 .n{font:800 11px Inter,sans-serif;background:var(--gold);color:#3a2a00;border-radius:4px;text-align:center;padding:1px 0}ol.msl2 .y{font-weight:700;color:var(--gold2)}
+.stdgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;margin-bottom:12px}@media(max-width:900px){.stdgrid{grid-template-columns:1fr}}
+.stdt{display:flex;flex-direction:column}
+.stdr{display:grid;grid-template-columns:minmax(0,1fr) 44px 74px minmax(110px,1.1fr);gap:10px;align-items:center;background:none;color:var(--ink);border-radius:8px;min-height:40px;padding:4px 6px;text-align:left;font:500 14px Inter,sans-serif;white-space:normal;border-bottom:1px solid var(--line)}
+.stdr:hover{background:var(--paper)}.stdr.on{background:var(--goldbg);font-weight:700}
+.stdr .ct{font-weight:700;text-align:right}.stdr .fy{font-size:12.5px;color:var(--mute)}
+.stdr .strip{width:100%;height:22px}.stdr .strip circle{fill:var(--g2);opacity:.75}.stdr .strip .ad{fill:var(--gold);stroke:var(--deep);stroke-width:.6}
+.stdr.axisrow{border:0;min-height:20px;cursor:default}.stdr.axisrow:hover{background:none}.axl{display:flex;justify-content:space-between;font-size:11px;color:var(--mute)}
+@media(max-width:560px){.stdr{grid-template-columns:minmax(0,1fr) 40px;}.stdr .fy,.stdr .strip,.axl{display:none}}
+.chips .chip em{font-style:normal;color:var(--mute);font-size:12.5px}.chip.on em{color:inherit}
+.rec{border:1px solid var(--line);border-radius:var(--r);padding:16px 20px;margin-bottom:12px;background:var(--bg)}
+.rec p{margin:6px 0 10px;max-width:90ch}.rec .lead{color:var(--mute)}
+.rmeta{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:8px;flex-wrap:wrap}.rmeta .sw{width:10px;height:10px;border-radius:3px;display:inline-block}
+.rtags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.tag.ad{background:var(--paper2);color:var(--ink)}.tag.sd{background:var(--goldbg);color:var(--gold2)}
+.rec .src{font-size:13.5px}
+
+nav.top a.ss{background:#ffd21f;color:#1f1700;font-weight:800;margin-left:6px;box-shadow:0 0 0 3px color-mix(in srgb,#ffd21f 30%,transparent)}nav.top a.ss:hover,nav.top a.ss.on{background:#ffdf55;color:#1f1700}
+.ssbtn,.search .ssbtn{background:#ffd21f!important;color:#1f1700!important;font-weight:800}
+.sshead{background:#ffd21f;color:#1f1700;padding-bottom:28px}.sshead .lede{color:#4a3a00}.sshead .eyebrow{color:#5a4600}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.eyebrow.dk{color:var(--gold2);margin-bottom:4px}
+.tl .cum{fill:none;stroke:var(--ink);stroke-width:2;opacity:.8}.tl .cuml{font:700 12px Inter,sans-serif;fill:var(--ink)}
+details.msd2{margin-top:14px}details.msd2 summary{cursor:pointer;font-weight:700;color:var(--g2);padding:6px 0}
+.grid.dom .domt{align-items:flex-start}.domt small{display:block;margin-top:6px;font-size:12.5px;color:var(--gold2);line-height:1.4}
+.hb>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(60px,1.2fr) 52px;gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line);font-size:14px}
+.hb i{display:block;height:10px;border-radius:6px;background:var(--g2)}.hb b{text-align:right}
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap">
+  <a class="brand" href="#home" aria-label="African Standards, home"><i></i>
+    <span><b>African Standards</b><small>Human rights standards of the African Commission on Human and Peoples' Rights</small></span>
+  </a>
+  <nav class="top" id="nav">
+    <a href="#standards">Standards</a><a href="#countries">States</a><a href="#topics">Topics</a><a href="#sessions">Sessions</a><a href="#mechanisms">Mechanisms</a><a href="#inventory">Inventory</a><a href="#about">About</a><a href="#explore" class="ss">Super search</a>
+  </nav>
+</div></header>
+<main id="app"><div id="loading">Opening the record…</div></main>
+<footer class="band"><div class="wrap">
+  <p><b>African Standards</b> is an independent documentary tribute, built from the public documentation of the African Commission on Human and Peoples' Rights at <a href="https://achpr.au.int/en">achpr.au.int</a>. It is not an official ACHPR or African Union site. Every entry links back to the Commission's own page or PDF, which remain the authoritative source. Some documents come from the Commission's <a href="https://achpr-library.uwazi.io/">ACHPR Digital Library</a>, built with HURIDOCS.</p>
+  <p class="note"><span id="built"></span> <a href="#inventory">Inventory of missing documents</a> · <a href="#gaps">Gaps in the crawl</a></p>
+</div></footer>
+<script src="library.js"></script>
+<script src="standards.js"></script>
+<script src="africa.js"></script>
+<script>
+{
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SITE = 'https://achpr.au.int';
+let L = null, MAP = null;
+const state = { q: '', f: { ty: new Set(), c: new Set(), s: new Set(), m: new Set(), th: new Set(), tp: new Set(), y: new Set(), l: new Set(), v: new Set(), src: new Set() }, shown: 40, ttab: 'tp', also: false, tsrc: 'all', inv: { k: new Set(), st: new Set(), q: '' } };
+const topicsOf = (d) => state.tsrc === 'o' ? (d.tp || []) : state.tsrc === 'f' ? (d.tn || []) : [...(d.tp || []), ...(d.tn || [])];
+const statesOf = (d) => state.also ? [...(d.c || []), ...(d.ca || [])] : (d.c || []);
+const fmtDate = (d) => { if (!d) return ''; const [y, m, dd] = d.split('-'); return dd ? new Date(Date.UTC(+y, +m - 1, +dd)).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : y; };
+const num = (n) => n.toLocaleString('en-GB');
+const href = (u) => /^https?:/.test(u || '') ? u : SITE + (u || '');
+const flag = (a2, cls = 'flag') => a2 ? `<img class="${cls}" src="flags/${esc(a2)}.svg" alt="" loading="lazy">` : '';
+const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+
+function docRow(d) {
+  const ty = L.types[d.ty];
+  const cs = (d.c || []).map((a) => `<a class="cty" href="#c-${a}">${flag(a, 'mini')} ${esc(L.countries[a]?.n || a)}</a>`).join(' ')
+    + (state.also ? (d.ca || []).map((a) => `<a class="cty also" href="#c-${a}" title="Also concerns this state">${flag(a, 'mini')} also ${esc(L.countries[a]?.n || a)}</a>`).join(' ') : '');
+  const ss = (d.s || []).map((i) => `<a href="#s-${i}">${esc(L.sessions[i].n)}</a>`).join(', ');
+  const ms = (d.m || []).map((i) => `<a href="#m-${i}">${esc(L.mechs[i].short || L.mechs[i].n)}</a>`).join(', ');
+  const ths = (d.th || []).map((i) => `<a class="tag th" href="#h-${i}">${esc(L.themes[i].n)}</a>`).join('');
+  const tps = (state.tsrc !== 'f' ? (d.tp || []).map((i) => `<a class="tag of" href="#t-${i}" title="Tag applied by the Commission">${esc(L.topics[i].n)}</a>`) : []).concat(state.tsrc !== 'o' ? (d.tn || []).map((i) => `<a class="tag nw" href="#t-${i}" title="Topic found in the full text by this index">${esc(L.topics[i].n)}</a>`) : []).join('');
+  const pdfs = (d.p || []).slice(0, 4).map(([p, lab]) => `<a class="pdf" href="${esc(href(p))}" target="_blank" rel="noopener">PDF${lab ? ' · ' + esc(lab) : ''}</a>`).join('');
+  const page = d.src === 'dl' ? 'Digital Library page' : 'ACHPR page';
+  return `<article class="entry"><time>${esc(fmtDate(d.d))}</time><div>
+  <h4><a href="${esc(href(d.u))}" target="_blank" rel="noopener">${esc(d.t)}</a></h4>
+  <div class="meta"><a class="tag ty" href="#y-${d.ty}">${esc(ty.n)}</a>${d.src === 'dl' ? '<span class="tag dl" title="Not on achpr.au.int; published in the ACHPR Digital Library">ACHPR Digital Library</span>' : ''}${d.o ? `<span class="tag oc">${esc(d.o)}</span>` : ''}${cs}${ss ? `<span>${ss}</span>` : ''}${ms ? `<span>${ms}</span>` : ''}</div>
+  ${ths || tps ? `<div class="meta" style="margin-top:6px">${ths}${tps}</div>` : ''}
+  ${d.ex ? `<p>${esc(d.ex)}</p>` : ''}
+  <div class="links">${pdfs}<a href="${esc(href(d.u))}" target="_blank" rel="noopener">${page}</a>${d.dl ? `<a href="https://achpr-library.uwazi.io/en/entity/${esc(d.dl)}" target="_blank" rel="noopener">Digital Library</a>` : ''}</div></div></article>`;
+}
+
+function grouped(docs, limitPer = 12, key = 'ty') {
+  const g = {};
+  docs.forEach((d) => (g[d[key]] ||= []).push(d));
+  return Object.entries(g).sort((a, b) => b[1].length - a[1].length).map(([k, arr]) => {
+    arr.sort((a, b) => (b.d || '').localeCompare(a.d || ''));
+    return `<section><div class="sec-h"><h3>${esc(L.types[k].n)} <span class="note">(${num(arr.length)})</span></h3>${arr.length > limitPer ? `<a href="#" data-more="${k}">Show all in Super search</a>` : ''}</div>${arr.slice(0, limitPer).map(docRow).join('')}</section>`;
+  }).join('') || '<div class="empty">No documents in the record for this entry.</div>';
+}
+
+function typeBars(docs) {
+  const g = {}; docs.forEach((d) => (g[d.ty] = (g[d.ty] || 0) + 1));
+  const arr = Object.entries(g).sort((a, b) => b[1] - a[1]); const max = arr[0]?.[1] || 1;
+  return `<div class="bars">${arr.map(([k, n]) => `<div class="r"><span>${esc(L.types[k].n)}</span><i style="width:${(n / max) * 100}%"></i><span>${num(n)}</span></div>`).join('')}</div>`;
+}
+
+function mapSvg(highlight) {
+  const counts = {}; L.docs.forEach((d) => (d.c || []).forEach((a) => (counts[a] = (counts[a] || 0) + 1)));
+  const lv = (n) => !n ? 0 : n < 10 ? 1 : n < 30 ? 2 : n < 80 ? 3 : 4;
+  const paths = Object.entries(MAP).map(([a2, o]) => `<path d="${o.d}" data-a="${a2}" data-l="${lv(counts[a2])}" class="${o.isl ? 'isl ' : ''}${highlight === a2 ? 'hi keep' : ''}" tabindex="0" role="link" aria-label="${esc(L.countries[a2]?.n || a2)}: ${counts[a2] || 0} documents"></path>`).join('');
+  const LBL = { CV: ['below', 'start'], ST: ['left', 'end'], KM: ['above', 'middle'], MU: ['below', 'middle'], SC: ['above', 'middle'] };
+  const isl = Object.entries(MAP).filter(([, o]) => o.isl).map(([a2, o]) => { const [x, y] = o.isl; const bx = o.box || [x - 12, y - 12, x + 12, y + 12]; const nm = L.countries[a2]?.n || a2; const short = { ST: 'São Tomé', CV: 'Cabo Verde' }[a2] || nm;
+    const [pos, anchor] = LBL[a2] || ['below', 'middle']; const tx = pos === 'left' ? bx[0] - 6 : anchor === 'start' ? bx[0] : x; const ty = pos === 'below' ? bx[3] + 16 : pos === 'left' ? y + 5 : bx[1] - 7;
+    const r = Math.max(bx[2] - bx[0], bx[3] - bx[1]) / 2 + 8;
+    return `<circle class="hit" cx="${x}" cy="${y}" r="${r}" data-hit="${a2}" aria-hidden="true"></circle><text class="isl-l" x="${tx}" y="${ty}" text-anchor="${anchor}">${esc(short)}</text>`; }).join('');
+  const islPaths = paths.split('</path>').filter((p) => / class="isl/.test(p)).map((p) => p + '</path>').join('');
+  const mainPaths = paths.split('</path>').filter((p) => p && !/ class="isl/.test(p)).map((p) => p + '</path>').join('');
+  return { svg: `<svg viewBox="0 0 800 800" role="img" aria-label="Map of Africa">${mainPaths}${isl}${islPaths}</svg>`, counts };
+}
+function wireMap(box, counts) {
+  const tip = document.createElement('div'); tip.className = 'tip'; box.appendChild(tip);
+  box.querySelectorAll('[data-a]').forEach((p) => {
+    const a = p.dataset.a;
+    const go = () => (location.hash = 'c-' + a);
+    p.addEventListener('click', go); p.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
+    p.addEventListener('mousemove', (e) => { const r = box.getBoundingClientRect(); tip.textContent = `${L.countries[a]?.n || a} · ${num(counts[a] || 0)} documents`; tip.style.left = e.clientX - r.left + 'px'; tip.style.top = e.clientY - r.top + 'px'; tip.style.opacity = 1; });
+    p.addEventListener('mouseleave', () => (tip.style.opacity = 0));
+  });
+  box.querySelectorAll('circle.hit').forEach((c) => {
+    const p = box.querySelector(`path[data-a="${c.dataset.hit}"]`); if (!p) return;
+    c.addEventListener('click', () => p.dispatchEvent(new MouseEvent('click')));
+    c.addEventListener('mouseenter', () => p.classList.add('hi'));
+    c.addEventListener('mousemove', (e) => p.dispatchEvent(new MouseEvent('mousemove', { clientX: e.clientX, clientY: e.clientY })));
+    c.addEventListener('mouseleave', () => { if (!p.classList.contains('keep')) p.classList.remove('hi'); p.dispatchEvent(new MouseEvent('mouseleave')); });
+  });
+}
+
+function home() {
+  const { svg, counts } = mapSvg();
+  const latest = [...L.docs].sort((a, b) => (b.d || '').localeCompare(a.d || '')).slice(0, 6);
+  const tyCount = {}; L.docs.forEach((d) => (tyCount[d.ty] = (tyCount[d.ty] || 0) + 1));
+  const miss = (L.inv || []).filter((r) => r[5] === 'Missing').length;
+  const topT = L.topics.map((t, i) => [t, i]).filter(([t]) => t.cnt).sort((a, b) => b[0].cnt - a[0].cnt).slice(0, 14);
+  const R = STD.recs, MS = STD.ms.slice().sort((x, y) => x[0] - y[0]);
+  Object.assign(sstate, { key: 'home', q: '', y: null }); ['a', 'ty', 's', 'std'].forEach((k) => sstate[k].clear());
+  const byTh = L.themes.map((t, i) => [t, i, R.filter((r) => r[8].includes(i)).length, MS.filter((m) => m[3].includes(i))]).filter((x) => x[2] >= 10).sort((p, q) => q[2] - p[2]);
+  const states = new Set(R.flatMap((r) => r[5])).size;
+  return `<section class="band hero"><div class="wrap herogrid">
+  <div>
+   <div class="eyebrow">African Commission on Human and Peoples' Rights</div>
+   <h1>Leading with human rights standards for the continent.</h1>
+   <p class="lede">Since 1987 the African Commission has set out, in its own words, what the African Charter asks of states. Here are the ${MS.length} standards it adopted and the ${num(R.length)} recommendations it addressed to governments, the African Union and others, read from the full text of its work.</p>
+   <form class="search" id="hs"><input type="search" id="hq" placeholder="Super search: death penalty, Ogiek, internet shutdowns" aria-label="Super search"><button class="ssbtn">Search</button></form>
+   <div class="stats"><div class="stat"><b>${MS.length}</b><span>standards adopted</span></div><div class="stat"><b>${num(R.length)}</b><span>recommendations</span></div><div class="stat"><b>${num(states)}</b><span>states addressed by name</span></div><div class="stat"><b>${num(L.docs.length)}</b><span>documents in the record</span></div></div>
+  </div>
+  <div class="glass mapbox" id="map">${svg}<div class="legend"><span>Fewer</span><i style="background:#2a6a40"></i><i style="background:#3a8f56"></i><i style="background:#5db67a"></i><i style="background:#9be0b0"></i><span>More documents about the state · click one</span></div></div>
+  </div></section>
+  <section class="band"><div class="wrap">
+   <div class="card tlcard"><div class="sec-h" style="margin-top:0"><div><div class="eyebrow dk">Standard setting, 1988 to today</div><h2 style="margin:0">How the standards grew</h2></div><a href="#standards">All the standards</a></div>
+   <p class="note" style="margin-top:0">Bars: recommendations made each year, by kind of document. Line: the running total. Gold markers: the year each guideline, general comment, declaration or set of principles was adopted.</p>
+   ${timeline(R, MS, { cum: true })}
+   <details class="msd2"><summary>The ${MS.length} standards, year by year</summary>${msList(MS).replace(/<div class="sec-h">.*?<\/div>/, '')}</details></div>
+   <div class="sec-h"><h2>Discover the standards by domain</h2><a href="#standards">Standard setting</a></div>
+   <div class="grid dom">${byTh.map(([t, i, n, ms]) => `<a class="tile domt" href="#sh-${i}"><div><b>${esc(t.n)}</b><span>${num(n)} recommendations${ms.length ? ` · ${ms.length} standard${ms.length > 1 ? 's' : ''}` : ''}</span>${ms.length ? `<small>${ms.slice(0, 2).map((m) => `${m[0]} ${esc(m[1].length > 46 ? m[1].slice(0, 46) + '…' : m[1])}`).join('<br>')}</small>` : ''}</div></a>`).join('')}</div>
+   <div class="stdgrid" style="margin-top:28px"><div class="card"><div class="sec-h" style="margin-top:0"><h3>The texts it relies on most</h3><span class="note">Dots: citations per year. Diamond: year adopted</span></div>${stdRows(R, MS).replace(/<button class="stdr/g, '<div class="stdr').replace(/<\/button>/g, '</div>')}</div>
+   <div class="card"><div class="sec-h" style="margin-top:0"><h3>To whom it speaks</h3></div>${(() => { const ac = {}; R.forEach((r) => r[4].forEach((x) => (ac[x] = (ac[x] || 0) + 1))); const named = R.filter((r) => r[5].length).length; const rows = [['A named state', named], ...Object.keys(ac).map((x) => [STD.addr[x], ac[x]]).sort((p, q) => q[1] - p[1])]; const mx = Math.max(...rows.map((r) => r[1])); return `<div class="hb">${rows.map(([n, v]) => `<div><span>${esc(n)}</span><i style="width:${(v / mx) * 100}%"></i><b>${num(v)}</b></div>`).join('')}</div><p class="note">One recommendation can be addressed to several.</p>`; })()}</div></div>
+  </div></section>
+  <section class="band paper"><div class="wrap">
+   <div class="sec-h"><div><div class="eyebrow dk">The documentation</div><h2 style="margin:0">Discover the record behind the standards</h2></div><a href="#explore">Super search</a></div>
+   <div class="chips" style="margin-bottom:18px">${Object.entries(tyCount).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([k, n]) => `<a class="chip" href="#y-${k}">${esc(L.types[k].n)} <em>${num(n)}</em></a>`).join('')}</div>
+   <div class="sec-h"><h3>Browse by topic</h3><a href="#topics">All topics and themes</a></div>
+   <div class="chips">${topT.map(([t, i]) => `<a class="tag ${t.o ? 'of' : 'nw'}" style="font-size:14px;padding:6px 14px" href="#t-${i}">${esc(t.n)} <em style="font-style:normal;opacity:.7">${num(t.cnt)}</em></a>`).join('')}</div>
+   <div class="sec-h"><h3>Special mechanisms</h3><a href="#mechanisms">All mechanisms</a></div>
+   <div class="grid">${L.mechs.map((m, i) => `<a class="tile" href="#m-${i}"><div><b>${esc(m.n)}</b><span>${num(m.cnt || 0)} documents</span></div></a>`).join('')}</div>
+   <div class="sec-h"><h3>Sessions through time</h3><a href="#sessions">All sessions</a></div>
+   <div class="timeline">${L.sessions.filter((s) => s.cnt).sort((a, b) => (a.sort || 0) - (b.sort || 0)).map((s) => `<a href="#s-${s.i}" title="${esc(s.n)}: ${s.cnt} documents" style="height:${Math.max(6, Math.min(100, Math.sqrt(s.cnt) * 9))}%"></a>`).join('')}</div>
+   <p class="note">Each bar is a session; its height reflects the number of documents linked to it.</p>
+  </div></section>
+  <section class="band"><div class="wrap">
+   <div class="card" style="display:flex;gap:20px;align-items:center;flex-wrap:wrap;justify-content:space-between;background:var(--goldbg);border-color:color-mix(in srgb,var(--gold) 40%,transparent)"><div style="flex:1 1 420px"><h3 style="margin:0 0 6px">What should be here, and is not</h3><p style="margin:0;color:var(--mute)">The activity reports list every communication, mission and state report. ${num(miss)} of the ${num((L.inv || []).length)} items they mention have no document online.</p></div><a class="btn" href="#inventory">Open the inventory</a></div>
+   <div class="sec-h"><h2>Latest in the record</h2><a href="#explore">Super search</a></div>${latest.map(docRow).join('')}</div></section>`;
+}
+
+function facetCounts(docs, key) {
+  const c = {};
+  docs.forEach((d) => { valsOf(d, key).forEach((x) => (c[x] = (c[x] || 0) + 1)); });
+  return c;
+}
+const FACETS = [['ty', 'Document type'], ['c', 'State'], ['th', 'Theme'], ['tp', 'Topic'], ['s', 'Session'], ['m', 'Special mechanism'], ['v', 'Hosted in'], ['y', 'Year'], ['l', 'Language'], ['src', 'Source']];
+function valsOf(d, k) { if (k === 'src') return [d.src || 'site']; return k === 'ty' ? [String(d.ty)] : k === 'y' ? [(d.d || '').slice(0, 4)].filter(Boolean) : k === 'c' ? statesOf(d) : k === 'tp' ? topicsOf(d) : (d[k] || []); }
+const label = (k, v) => k === 'ty' ? L.types[v].n : k === 'c' ? L.countries[v]?.n || v : k === 's' ? L.sessions[v].n : k === 'm' ? L.mechs[v].n : k === 'tp' ? L.topics[v].n : k === 'th' ? L.themes[v].n : k === 'l' ? (L.langs[v] || v) : k === 'v' ? (L.countries[v]?.n || v) : k === 'src' ? (v === 'dl' ? 'ACHPR Digital Library' : 'achpr.au.int') : v;
+function match(d, skip) {
+  for (const [k] of FACETS) {
+    if (k === skip) continue; const S = state.f[k]; if (!S.size) continue;
+    const v = valsOf(d, k).map(String);
+    if (!v.some((x) => S.has(x))) return false;
+  }
+  if (state.q) { const toks = norm(state.q).split(/\s+/).filter(Boolean); const hay = d._s || (d._s = norm(d.t + ' ' + (d.ex || '') + ' ' + (d.o || ''))); if (!toks.every((t) => hay.includes(t))) return false; }
+  return true;
+}
+function toggles() {
+  return `<div class="bar" style="margin:0;gap:14px"><button class="switch" role="switch" aria-checked="${state.also}" data-also><i></i>Also-concerns states</button>
+  <div class="seg" role="radiogroup" aria-label="Topic source">${[['all', 'All topics'], ['o', 'Commission tags'], ['f', 'Found in text']].map(([k, n]) => `<button role="radio" aria-checked="${state.tsrc === k}" class="${state.tsrc === k ? 'on' : ''}" data-tsrc="${k}">${n}</button>`).join('')}</div></div>`;
+}
+const KEY = `<div class="key"><span><span class="tag of">Topic</span> tagged by the Commission</span><span><span class="tag nw">Topic</span> found in the full text by this index</span><span><span class="tag th">Theme</span> broad theme</span></div>`;
+function explore() {
+  return `<section class="band sshead"><div class="wrap"><div class="eyebrow">Super search</div><h1>Search everything from here.</h1><p class="lede">Every resolution, decision, state report, mission, statement and mechanism report in the record, with filters for state, theme, topic, session, mechanism, year and language.</p></div></section><section class="band"><div class="wrap explore"><aside class="facets" id="facets"></aside><div>
+  <form class="search" id="es"><input type="search" id="eq" placeholder="Search titles and summaries: Ogiek, death penalty, internet shutdowns" aria-label="Search everything" value="${esc(state.q)}"><button class="ssbtn">Search</button></form>
+  <div class="bar" style="justify-content:space-between"><span class="count" id="cnt"></span><span id="tg"></span></div><div class="bar"><span class="note" id="sel"></span></div><div id="res"></div></div></div></section>`;
+}
+function renderExplore() {
+  const res = L.docs.filter((d) => match(d)).sort((a, b) => (b.d || '').localeCompare(a.d || ''));
+  $('#tg').innerHTML = toggles();
+  $('#cnt').textContent = `${num(res.length)} ${res.length === 1 ? 'entry' : 'entries'}`;
+  const on = FACETS.flatMap(([k]) => [...state.f[k]].map((v) => `<button class="chip on" data-k="${k}" data-v="${esc(v)}">${esc(label(k, v))} ✕</button>`));
+  $('#sel').innerHTML = on.length ? on.join(' ') + ' <button class="chip" id="clr">Clear all</button>' : '';
+  $('#res').innerHTML = res.slice(0, state.shown).map(docRow).join('') + (res.length > state.shown ? `<button class="more btn ghost" id="more">Show ${Math.min(40, res.length - state.shown)} more</button>` : '') || '<div class="empty">Nothing matches. Try removing a filter.</div>';
+  $('#facets').innerHTML = FACETS.map(([k, n]) => {
+    const c = facetCounts(L.docs.filter((d) => match(d, k)), k);
+    let arr = Object.entries(c);
+    arr.sort(k === 'y' ? (a, b) => b[0].localeCompare(a[0]) : (a, b) => b[1] - a[1]);
+    if (!arr.length) return '';
+    return `<details class="facet" ${state.f[k].size || ['ty', 'c', 'th'].includes(k) ? 'open' : ''}><summary>${n}</summary><div class="opts">${arr.map(([v, cnt]) => `<button class="opt ${state.f[k].has(v) ? 'on' : ''}" data-k="${k}" data-v="${esc(v)}"><span>${k === 'c' || k === 'v' ? flag(v, 'mini') + ' ' : ''}${k === 'tp' ? `<i class="dot ${L.topics[v].o ? 'of' : 'nw'}"></i>` : ''}${esc(label(k, v))}</span><em>${num(cnt)}</em></button>`).join('')}</div></details>`;
+  }).join('');
+}
+function bindExplore() {
+  renderExplore();
+  $('#es').addEventListener('submit', (e) => { e.preventDefault(); state.q = $('#eq').value.trim(); state.shown = 40; renderExplore(); });
+  $('#eq').addEventListener('input', () => { state.q = $('#eq').value.trim(); state.shown = 40; renderExplore(); });
+  $('#app').addEventListener('click', onExploreClick);
+}
+function onExploreClick(e) {
+  const b = e.target.closest('[data-k]');
+  if (b) { const S = state.f[b.dataset.k]; S.has(b.dataset.v) ? S.delete(b.dataset.v) : S.add(b.dataset.v); state.shown = 40; renderExplore(); return; }
+  if (e.target.id === 'clr') { FACETS.forEach(([k]) => state.f[k].clear()); state.q = ''; $('#eq').value = ''; renderExplore(); }
+  if (e.target.id === 'more') { state.shown += 40; renderExplore(); }
+}
+function goExplore(k, v, ty) { FACETS.forEach(([x]) => state.f[x].clear()); state.q = ''; if (k) state.f[k].add(String(v)); if (ty != null) state.f.ty.add(String(ty)); state.shown = 40; location.hash = 'explore'; }
+
+function head(crumb, title, sub, extra = '', fl = '') {
+  return `<section class="band pagehead"><div class="wrap">${fl}<div style="flex:1 1 420px"><div class="crumbs">${crumb}</div><h1>${esc(title)}</h1>${sub}${extra}</div></div></section>`;
+}
+function countryPage(a2) {
+  const c = L.countries[a2]; if (!c) return notFound();
+  const main = L.docs.filter((d) => (d.c || []).includes(a2)), also = L.docs.filter((d) => (d.ca || []).includes(a2));
+  const docs = state.also ? main.concat(also) : main;
+  const hosted = L.sessions.filter((s) => s.place === a2);
+  const yrs = docs.map((d) => (d.d || '').slice(0, 4)).filter(Boolean).sort();
+  const { svg } = mapSvg(a2);
+  const kv = `<div class="kv"><div><b>${num(main.length)}</b><span>documents about ${esc(c.n)}</span></div>${also.length ? `<div><b>${num(also.length)}</b><span>where it is a secondary state</span></div>` : ''}${yrs.length ? `<div><b>${yrs[0]}–${yrs.at(-1)}</b><span>span of the record</span></div>` : ''}<div><b>${num(hosted.length)}</b><span>sessions hosted</span></div></div>`;
+  return head(`<a href="#countries">States</a>`, c.n, c.full && c.full !== c.n ? `<p>${esc(c.full)}</p>` : '', kv, flag(a2, 'flag big')) +
+  `<section class="band"><div class="wrap herogrid"><div>${also.length ? `<div class="card" style="padding:14px 18px"><button class="switch" role="switch" aria-checked="${state.also}" data-also><i></i>Include the ${num(also.length)} ${also.length === 1 ? 'document' : 'documents'} where ${esc(c.n)} is a secondary state</button><p class="note" style="margin:4px 0 0">For example a neighbour hosting refugees, a co-respondent mentioned in a decision, or a state named in another state's case.</p></div>` : ''}<div class="sec-h"><h3>What the record holds</h3><a href="#" data-goc="${a2}">Filter in Super search</a></div>${typeBars(docs)}
+  <p class="note" style="margin-top:18px">Source page: <a href="${esc(SITE + (c.u || '/en/states'))}" target="_blank" rel="noopener">${esc(c.n)} on achpr.au.int</a></p></div>
+  <div class="card mapbox" style="max-width:460px;justify-self:end;width:100%">${svg}</div></div></section>
+  <section class="band" style="padding-top:0"><div class="wrap">${grouped(docs)}</div></section>${hostSection(a2)}`;
+}
+function hostSection(a2) {
+  const c = L.countries[a2];
+  const hosted = L.sessions.filter((s) => s.place === a2).sort((a, b) => (a.sort || 0) - (b.sort || 0));
+  const hs = new Set(hosted.map((s) => s.i));
+  const sessDocs = L.docs.filter((d) => (d.s || []).some((i) => hs.has(i)));
+  const vdocs = L.docs.filter((d) => (d.v || []).includes(a2) && !(d.s || []).some((i) => hs.has(i)));
+  if (!hosted.length && !vdocs.length) return '';
+  const g = {}; vdocs.forEach((d) => (g[d.ty] ||= []).push(d));
+  const seat = a2 === 'GM' ? `<p class="lede">Banjul is the seat of the Commission's secretariat. Most of its ordinary sessions, and countless meetings of its mechanisms, have taken place here.</p>` : '';
+  return `<section class="band host"><div class="wrap">
+  <h2>Hosted in ${esc(c.n)}</h2>${seat}
+  <p class="lede" style="margin-top:0">${esc(c.n)} welcomed ${hosted.length ? `${num(hosted.length)} ${hosted.length === 1 ? 'session' : 'sessions'} of the Commission` : ''}${hosted.length && vdocs.length ? ' and ' : ''}${vdocs.length ? `the meetings, workshops and events behind ${num(vdocs.length)} more ${vdocs.length === 1 ? 'document' : 'documents'}` : ''}. This is a record of that hospitality. These documents were adopted or discussed on its soil and are not necessarily about ${esc(c.n)}, so they are kept apart from the list above.</p>
+  ${hosted.length ? `<div class="sec-h"><h3>Sessions held here</h3>${sessDocs.length ? `<span class="note">${num(sessDocs.length)} linked documents</span>` : ''}</div><div class="grid">${hosted.map((s) => `<a class="tile" href="#s-${s.i}"><div><b>${esc(s.n)}</b><span>${[s.date, s.where, s.cnt ? num(s.cnt) + ' documents' : ''].filter(Boolean).map(esc).join(' · ')}</span></div></a>`).join('')}</div>` : ''}
+  ${vdocs.length ? `<div class="sec-h"><h3>Other meetings and events held here</h3><a href="#" data-gov="${a2}">See them in Super search</a></div>${Object.entries(g).sort((a, b) => b[1].length - a[1].length).map(([k, arr]) => `<details class="grp"><summary>${esc(L.types[k].n)} <span class="note" style="margin-left:8px">${num(arr.length)}</span></summary>${arr.sort((a, b) => (b.d || '').localeCompare(a.d || '')).slice(0, 30).map(docRow).join('')}${arr.length > 30 ? `<p class="note">And ${num(arr.length - 30)} more in Explore.</p>` : ''}</details>`).join('')}` : ''}
+  </div></section>`;
+}
+function sessionPage(i) {
+  const s = L.sessions[i]; if (!s) return notFound();
+  const docs = L.docs.filter((d) => (d.s || []).includes(+i));
+  const sub = [s.date, s.place ? (L.countries[s.place]?.n || s.place) : s.virtual ? 'Held online' : '', s.where].filter(Boolean).map(esc).join(' · ');
+  return head(`<a href="#sessions">Sessions</a>`, s.n, sub ? `<p>${sub}</p>` : '', `<div class="kv"><div><b>${num(docs.length)}</b><span>documents linked</span></div></div>`, s.place ? flag(s.place, 'flag big') : '') +
+  `<section class="band"><div class="wrap">${s.about ? `<p class="lede">${esc(s.about)}</p>` : ''}<p class="note">Source: <a href="${esc(SITE + s.u)}" target="_blank" rel="noopener">${esc(s.n)} on achpr.au.int</a></p>${grouped(docs)}</div></section>`;
+}
+function mechPage(i) {
+  const m = L.mechs[i]; if (!m) return notFound();
+  const docs = L.docs.filter((d) => (d.m || []).includes(+i));
+  return head(`<a href="#mechanisms">Special mechanisms</a>`, m.n, '', `<div class="kv"><div><b>${num(docs.length)}</b><span>documents in the record</span></div></div>`) +
+  `<section class="band"><div class="wrap herogrid"><div>${m.about ? m.about.split('\n').map((p) => `<p>${esc(p)}</p>`).join('') : '<p class="note">The Commission\'s site gives no description for this mechanism.</p>'}<p class="note">Source: <a href="${esc(SITE + (m.u || '/en/special-mechanisms'))}" target="_blank" rel="noopener">achpr.au.int</a></p></div><div><div class="sec-h"><h3>Its documents by type</h3></div>${typeBars(docs)}</div></div></section>
+  <section class="band" style="padding-top:0"><div class="wrap">${grouped(docs)}</div></section>`;
+}
+function topicPage(i) {
+  const t = L.topics[i]; if (!t) return notFound();
+  const docs = L.docs.filter((d) => topicsOf(d).includes(+i));
+  const src = t.o && t.f ? 'A topic the Commission uses, extended by this index to documents whose full text deals with it.' : t.o ? 'A topic tag the Commission uses.' : 'A topic found in the full text by this index. The Commission does not use it as a tag.';
+  return head(`<a href="#topics">Topics</a>`, t.n, `<p>${src}</p>`, `<div class="kv"><div><b>${num(t.o)}</b><span>tagged by the Commission</span></div><div><b>${num(t.f)}</b><span>added from the full text</span></div></div>`) + `<section class="band"><div class="wrap"><div class="bar" style="justify-content:space-between">${KEY}${toggles()}</div>${grouped(docs)}</div></section>`;
+}
+function typePage(k) {
+  const t = L.types[k]; if (!t) return notFound();
+  const docs = L.docs.filter((d) => d.ty === +k).sort((a, b) => (b.d || '').localeCompare(a.d || ''));
+  return head(`<a href="#explore">Super search</a>`, t.n, '', `<div class="kv"><div><b>${num(docs.length)}</b><span>entries</span></div></div>`) + `<section class="band"><div class="wrap"><p><a class="btn" href="#" data-goty="${k}">Filter these in Super search</a></p>${docs.slice(0, 60).map(docRow).join('')}</div></section>`;
+}
+function countriesPage() {
+  const counts = {}; L.docs.forEach((d) => (d.c || []).forEach((a) => (counts[a] = (counts[a] || 0) + 1)));
+  const af = Object.keys(MAP).sort((a, b) => L.countries[a].n.localeCompare(L.countries[b].n));
+  const { svg, counts: c2 } = mapSvg();
+  return head('', 'States parties', '<p>The 55 member states of the African Union, with every document in the record that names them.</p>') +
+  `<section class="band"><div class="wrap herogrid"><div class="grid">${af.map((a) => `<a class="tile" href="#c-${a}">${flag(a)}<div><b>${esc(L.countries[a].n)}</b><span>${num(counts[a] || 0)} documents</span></div></a>`).join('')}</div><div class="card mapbox" id="map">${svg}</div></div></section>`;
+}
+function sessionsPage() {
+  const ss = L.sessions.map((s, i) => s).filter((s) => s.cnt || s.date).sort((a, b) => (b.sort || 0) - (a.sort || 0));
+  const kinds = ['Ordinary', 'Extraordinary'];
+  return head('', 'Sessions', '<p>The Commission meets in ordinary and extraordinary sessions, where it adopts resolutions, decides communications and examines state reports.</p>') +
+  `<section class="band"><div class="wrap">${kinds.map((k) => `<div class="sec-h"><h2>${k} sessions</h2></div><div class="grid">${ss.filter((s) => s.kind === k).map((s) => `<a class="tile" href="#s-${s.i}">${s.place ? flag(s.place) : ''}<div><b>${esc(s.n)}</b><span>${[s.date, s.virtual ? 'online' : '', s.cnt ? num(s.cnt) + ' documents' : ''].filter(Boolean).map(esc).join(' · ')}</span></div></a>`).join('')}</div>`).join('')}
+  ${ss.filter((s) => !kinds.includes(s.kind)).length ? `<div class="sec-h"><h2>Other</h2></div><div class="grid">${ss.filter((s) => !kinds.includes(s.kind)).map((s) => `<a class="tile" href="#s-${s.i}"><div><b>${esc(s.n)}</b><span>${num(s.cnt || 0)} documents</span></div></a>`).join('')}</div>` : ''}</div></section>`;
+}
+function mechsPage() {
+  return head('', 'Special mechanisms', '<p>Special rapporteurs, working groups and committees established by the Commission to work on specific themes.</p>') +
+  `<section class="band"><div class="wrap grid">${L.mechs.map((m, i) => `<a class="tile" href="#m-${i}"><div><b>${esc(m.n)}</b><span>${num(m.cnt || 0)} documents</span></div></a>`).join('')}</div></section>`;
+}
+function topicsPage() {
+  const tab = state.ttab;
+  const ths = L.themes.map((t, i) => [t, i]).filter(([t]) => t.cnt).sort((a, b) => b[0].cnt - a[0].cnt);
+  const ts = L.topics.map((t, i) => [t, i]).filter(([t]) => state.tsrc === 'o' ? t.o : state.tsrc === 'f' ? t.f : t.cnt).sort((a, b) => b[0].cnt - a[0].cnt);
+  const tagged = L.docs.filter((d) => d.th).length;
+  const cnt = (t) => state.tsrc === 'o' ? t.o : state.tsrc === 'f' ? t.f : t.cnt;
+  const body = tab === 'th'
+    ? `<p class="lede">${ths.length} broad themes drawn from the African Charter and the mandates of the special mechanisms, assigned from the full text of each document and page. They cover ${num(tagged)} of ${num(L.docs.length)} entries; one entry can carry several.</p><div class="grid">${ths.map(([t, i]) => `<a class="tile" href="#h-${i}"><div><b>${esc(t.n)}</b><span>${num(t.cnt)} documents</span></div></a>`).join('')}</div>`
+    : `<p class="lede">The Commission's own topic tags, without the catch-alls such as "Charter" or "Right", merged with topics this index found by reading every document in full. Gold marks a topic the Commission uses; a dashed green border marks one it does not.</p>
+      <div class="bar" style="justify-content:space-between;margin-bottom:18px">${KEY}${toggles()}</div>
+      <div class="grid">${ts.map(([t, i]) => `<a class="tile ${t.o ? '' : 'new'}" href="#t-${i}"><div><b><i class="dot ${t.o ? 'of' : 'nw'}" style="width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:8px;${t.o ? 'background:var(--gold)' : 'border:1.5px dashed var(--g2)'}"></i>${esc(t.n)}</b><span>${num(cnt(t))} documents${state.tsrc === 'all' && t.o && t.f ? ` · ${num(t.o)} tagged, ${num(t.f)} found` : ''}</span></div></a>`).join('')}</div>`;
+  return head('', 'Topics and themes', '<p>Two ways into the record by subject: precise topics, and broad themes.</p>') +
+  `<section class="band"><div class="wrap"><div class="seg" role="tablist" style="margin-bottom:22px"><button class="${tab === 'tp' ? 'on' : ''}" role="tab" aria-selected="${tab === 'tp'}" data-ttab="tp">Topics</button><button class="${tab === 'th' ? 'on' : ''}" role="tab" aria-selected="${tab === 'th'}" data-ttab="th">Themes</button></div>${body}</div></section>`;
+}
+function themePage(i) {
+  const t = L.themes[i]; if (!t) return notFound();
+  const docs = L.docs.filter((d) => (d.th || []).includes(+i));
+  return head(`<a href="#topics">Topics</a> · Themes`, t.n, '<p>A broad theme assigned by this index from the full text and the special mechanism behind each document.</p>', `<div class="kv"><div><b>${num(docs.length)}</b><span>documents</span></div></div><p style="margin-top:16px"><a class="btn gold" href="#sh-${i}">What the Commission recommended on this theme</a></p>`) + `<section class="band"><div class="wrap">${grouped(docs)}</div></section>`;
+}
+function aboutPage() {
+  return head('', 'About African Standards', '<p>A thank-you to the African Commission, in the form of an index of its work.</p>') +
+  `<section class="band"><div class="wrap" style="max-width:820px">
+  <p>The African Commission on Human and Peoples' Rights was inaugurated on 2 November 1987 in Addis Ababa and has its secretariat in Banjul, The Gambia. For nearly four decades it has promoted and protected the rights set out in the African Charter: examining state reports, deciding individual communications, sending missions, adopting resolutions and building a body of soft law through its special mechanisms.</p>
+  <p>This site gathers what the Commission has published on <a href="https://achpr.au.int/en">achpr.au.int</a> into one register you can search and browse by state, session, special mechanism, topic and type. Titles, dates, summaries and links come from the Commission's site, and every entry points back to the original page or PDF.</p>
+  <h3>How it was made</h3>
+  <p>The public pages of achpr.au.int were read on ${esc(L.meta.built)}, and so was the text of every document: the page itself and every PDF to its last page, with scanned PDFs put through text recognition. The country, topic and theme tags were set from the page and the opening pages of each PDF, then checked by hand on samples; a test on the full texts changed few tags and made more of them worse than better, so those tags were kept. The <a href="#standards">standard-setting section</a> reads every document to the end. Sessions, special mechanisms and outcomes come from the Commission's own listings.</p>
+  <h3>Which states a document concerns</h3>
+  <p>The Commission's country tags were checked against the text. A state is listed when the document is about it: it is named in the title, it is the respondent in a communication, or it dominates the text. The country where a session or meeting took place is not counted, so a resolution adopted in Banjul is not filed under The Gambia unless it is about The Gambia. Continental instruments such as the Charter and its protocols carry no country. Cases cited as precedent inside a decision are ignored.</p>
+  <p>Where a second state plays a real part, for instance a neighbour that hosts refugees from the main state, it is listed as an "also concerns" state. These are hidden by default and shown with the toggle, in italics.</p>
+  <h3>Where a document was discussed</h3>
+  <p>The state that hosted a session, meeting or workshop is recorded separately as its venue, read from the "held in" or "meeting at its session in" phrase near the top of the text. Each country page closes with a "Hosted in" section: a tribute to the sessions and meetings held on its soil. Datelines such as "Banjul, The Gambia" at the head of a press release do not count as a venue.</p>
+  <h3>The ACHPR Digital Library</h3>
+  <p>The Commission also publishes a curated <a href="https://achpr-library.uwazi.io/" target="_blank" rel="noopener">Digital Library</a>, built on Uwazi with HURIDOCS. Its ${num((L.meta.dl || {}).total || 1132)} entries were compared one by one with this record. ${num(L.docs.filter((d) => d.src === 'dl').length)} documents that are not on achpr.au.int were added from it, marked with a blue "ACHPR Digital Library" tag, and many existing entries gained a PDF, a session or an outcome from it.</p>
+  <h3>Topics and themes</h3>
+  <p>Topics merge two sources. Gold topics are tags the Commission uses, kept as published, minus catch-alls such as "Charter", "Right" or "Announcements" that apply to almost everything. Topics with a dashed green border were found by this index in the full text, such as COVID-19, internet shutdowns, child marriage or the Tigray conflict. A toggle shows one source or both. Themes are a broader layer of ${L.themes.length} subjects drawn from the Charter and the mechanisms' mandates.</p>
+  <h3>Inventory</h3>
+  <p>The <a href="#inventory">inventory</a> compares what the activity reports say the Commission did with what is published online, and can be downloaded as a spreadsheet.</p>
+  <h3>What is in the record</h3>${typeBars(L.docs)}
+  <p class="note">The reading was done by software and checked by hand on a sample; some tags will be wrong. Corrections are welcome. The authoritative version of every document is the one on the Commission's site.</p></div></section>`;
+}
+function gapsPage() {
+  const g = L.gaps || []; const nodes = g.filter((u) => u.includes('/node/')), terms = g.filter((u) => !u.includes('/node/'));
+  const list = (arr) => `<div class="chips">${arr.map((u) => `<a class="chip" href="${esc(SITE + u)}" target="_blank" rel="noopener">${esc(u.replace('/en/', ''))}</a>`).join('')}</div>`;
+  return head('<a href="#about">About</a>', 'Gaps in the crawl', `<p>${num(g.length)} addresses on achpr.au.int could not be read when this index was built, even after several retries.</p>`) +
+  `<section class="band"><div class="wrap" style="max-width:900px"><p>The crawler visited every numbered page of the Commission's site. The addresses below returned an error instead of a page. Most are probably numbers that were deleted or never published, but this has not been checked one by one, so some documents may be missing from the record.</p>
+  <div class="sec-h"><h3>Document pages <span class="note">(${num(nodes.length)})</span></h3></div>${list(nodes)}
+  <div class="sec-h"><h3>Taxonomy pages <span class="note">(${num(terms.length)})</span></h3></div>${list(terms)}
+  <p>A second attempt to read these addresses was made on ${esc(L.meta.built)}, but achpr.au.int now turns away automated visitors, so it could not be completed. Ten decisions on communications that were missing from the site were found in the Commission's own Digital Library instead, and are now in the record.</p>
+  <p class="note" style="margin-top:20px">Also left out on purpose: videos, photos, commissioner profiles and the NGO and NHRI directories.</p></div></section>`;
+}
+const INV_ST = { 'Missing': 'miss', 'In the ACHPR Digital Library': 'dlk', 'In the library': 'ok', 'Only a press release or statement': 'part', 'No decision text expected': 'na' };
+function invRows() {
+  const I = state.inv, toks = norm(I.q).split(/\s+/).filter(Boolean);
+  return (L.inv || []).filter((r) => (!I.k.size || I.k.has(r[0])) && (!I.st.size || I.st.has(r[5])) && (!toks.length || toks.every((t) => norm(r.slice(0, 4).join(' ') + ' ' + (L.countries[r[8]]?.n || '')).includes(t))));
+}
+function inventoryPage() {
+  const all = L.inv || [], kinds = [...new Set(all.map((r) => r[0]))], sts = Object.keys(INV_ST);
+  const by = {}; all.forEach((r) => { (by[r[0]] ||= {}); by[r[0]][r[5]] = (by[r[0]][r[5]] || 0) + 1; });
+  const miss = all.filter((r) => r[5] === 'Missing').length;
+  return head('<a href="#about">About</a>', 'Inventory of missing documents', `<p>The Commission's activity reports to the African Union list every communication it decided, every mission it undertook and every state report it examined. This page checks that list against what is actually published on achpr.au.int and in the Commission's Digital Library.</p>`,
+    `<div class="kv"><div><b>${num(all.length)}</b><span>items in the inventory</span></div><div><b>${num(miss)}</b><span>with no document online</span></div></div>`) +
+  `<section class="band"><div class="wrap">
+  <div class="sumgrid">${kinds.map((k) => `<div class="sum"><h4>${esc(k)}s</h4>${sts.filter((s) => by[k][s]).map((s) => `<div><span class="st ${INV_ST[s]}">${esc(s)}</span><b>${num(by[k][s])}</b></div>`).join('')}</div>`).join('')}</div>
+  <div class="card" style="margin:8px 0 22px;padding:16px 20px"><p style="margin:0 0 6px"><b>How to read it.</b> "Missing" means the activity report names the item but no matching decision, report or resolution could be found on the Commission's site or in the <a href="https://achpr-library.uwazi.io/" target="_blank" rel="noopener">ACHPR Digital Library</a>. "In the ACHPR Digital Library" means it is not on achpr.au.int but the Commission's Digital Library, built with HURIDOCS, holds it; those rows link there. Some may sit under a different title, or be published only inside an activity report. Each row links to the activity reports that mention it, so it can be checked.</p>
+  <p class="note" style="margin:0">The reports from 2009 onwards were read most closely; older reports list items less consistently. Resolutions are checked against the numbered series (1 to 681). The outcome shown for communications is the heading the item appears under in the report.</p></div>
+  <div class="bar" style="justify-content:space-between"><div class="chips" id="ik">${kinds.map((k) => `<button class="chip ${state.inv.k.has(k) ? 'on' : ''}" data-ik="${esc(k)}">${esc(k)}s</button>`).join('')}</div>
+  <div class="bar" style="margin:0"><button class="btn gold" id="icsv">Download this list (CSV)</button><button class="btn ghost" id="icsvall">Full inventory (CSV)</button></div></div>
+  <div class="bar"><div class="chips">${sts.map((s) => `<button class="chip ${state.inv.st.has(s) ? 'on' : ''}" data-ist="${esc(s)}">${esc(s)}</button>`).join('')}</div></div>
+  <form class="search" id="isf" style="max-width:640px"><input type="search" id="iq" placeholder="Filter by number, name or state" aria-label="Filter the inventory" value="${esc(state.inv.q)}"></form>
+  <div class="bar"><span class="count" id="icnt"></span></div><div class="inv" id="ires"></div></div></section>`;
+}
+function renderInv() {
+  const rows = invRows();
+  $('#icnt').textContent = `${num(rows.length)} ${rows.length === 1 ? 'item' : 'items'}`;
+  $('#ires').innerHTML = rows.slice(0, 300).map(([k, ref, t, det, yr, st, u, src, c]) => `<div class="invr"><div><span class="ref">${esc(ref || '')}</span><div class="k">${esc(k)}${yr ? ' · ' + yr : ''}</div></div>
+    <div>${c ? `<a href="#c-${esc(c)}" title="${esc(L.countries[c]?.n || c)}">${flag(c)}</a>` : ''}</div>
+    <div><b>${u ? `<a href="${esc(href(u))}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(t)}</b>${det && det !== t ? `<div class="note">${esc(det.length > 220 ? det.slice(0, 220) + '…' : det)}</div>` : ''}
+    ${src.length ? `<div class="links">${src.slice(0, 3).map((p) => `<a href="${esc(SITE + p)}" target="_blank" rel="noopener">${esc((p.match(/(\d+(?:st|nd|rd|th)[^/]*?)activity-report/) || [])[1]?.replace(/-/g, ' ').replace(/\s+$/, '') || 'Activity report')} activity report</a>`).join('')}</div>` : ''}</div>
+    <span class="st ${INV_ST[st] || 'na'}">${esc(st)}</span></div>`).join('') + (rows.length > 300 ? `<p class="note">Showing the first 300. Download the CSV for all ${num(rows.length)}.</p>` : '') || '<div class="empty">Nothing matches.</div>';
+}
+let DL = null; try { window.claude?.use?.('downloads').then((d) => (DL = d)).catch(() => {}); } catch (e) {}
+async function saveFile(filename, text) {
+  if (DL) { try { await DL.save({ filename, data: text }); return; } catch (e) { if (e && /declin|cancel/i.test(String(e.code || e.message))) return; } }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv' })); a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+}
+function invCsv(all) {
+  const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const lines = [['Kind', 'Reference', 'Title or subject', 'Listed under', 'Year in activity report', 'Status', 'State', 'Link in the library', 'Activity reports'].map(q).join(',')]
+    .concat((all ? (L.inv || []) : invRows()).map(([k, ref, t, det, yr, st, u, src, c]) => [k, ref, t, det, yr, st, L.countries[c]?.n || c || '', u ? href(u) : '', src.map((p) => SITE + p).join(' ; ')].map(q).join(',')));
+  saveFile(all ? 'achpr-inventory-full.csv' : 'achpr-inventory-filtered.csv', '\ufeff' + lines.join('\r\n'));
+}
+function bindInv() {
+  renderInv();
+  $('#iq').addEventListener('input', () => { state.inv.q = $('#iq').value; renderInv(); });
+  $('#isf').addEventListener('submit', (e) => e.preventDefault());
+  $('#icsv').addEventListener('click', () => invCsv(false)); $('#icsvall').addEventListener('click', () => invCsv(true));
+  $('#app').querySelectorAll('[data-ik],[data-ist]').forEach((b) => b.addEventListener('click', () => { const S = b.dataset.ik ? state.inv.k : state.inv.st, v = b.dataset.ik || b.dataset.ist; S.has(v) ? S.delete(v) : S.add(v); b.classList.toggle('on', S.has(v)); renderInv(); }));
+}
+// ---------------- Standard setting ----------------
+const SG = [['Resolutions', ['Adopted Resolutions'], '#0e6a31'], ['Concluding observations', ['Concluding Observations'], '#e0ae2a'], ['Decisions on communications', ['Decisions on Communications'], '#36a05f'], ['Missions', ['Mission Reports'], '#9a700a'], ['Mechanisms and soft law', ['Special Mechanisms Reports', 'Soft Law', 'Study', 'Intersession Activity Reports', 'Working Documents', 'Reports', 'Publications'], '#7cc095'], ['Press releases and statements', ['Press Releases', 'Statements'], '#b7c9bb']];
+let SGI = null;
+const sstate = { key: '', a: new Set(), ty: new Set(), s: new Set(), std: new Set(), y: null, q: '', shown: 30 };
+function needStd() {
+  if (window.STD) return true;
+  if (!document.getElementById('stdjs')) { const sc = document.createElement('script'); sc.id = 'stdjs'; sc.src = 'standards.js'; sc.onload = () => route(); sc.onerror = () => { $('#app').innerHTML = '<section class="band"><div class="wrap empty">The standard-setting data could not be loaded.</div></section>'; }; document.head.appendChild(sc); }
+  return false;
+}
+const stdLoading = () => `<section class="band"><div class="wrap empty">Opening the recommendations…</div></section>`;
+function sgOf(ti) { if (!SGI) { SGI = {}; SG.forEach(([, ts], g) => ts.forEach((t) => (SGI[STD.types.indexOf(t)] = g))); } return SGI[ti] ?? 4; }
+function shortStd(n) { return n.replace(/\s*\((?:[^()]|\([^)]*\))*\)\s*$/, '') || n; }
+function recsFor(kind, i) { return STD.recs.filter((r) => kind === 'th' ? r[8].includes(+i) : kind === 'tp' ? r[9].includes(+i) : true); }
+function msFor(kind, i) {
+  if (kind === 'all') return STD.ms;
+  if (kind === 'th') return STD.ms.filter((m) => m[3].includes(+i));
+  const n = norm(L.topics[i]?.n || ''); return STD.ms.filter((m) => n && norm(m[1] + ' ' + L.docs[m[2]].t).includes(n));
+}
+function applyF(R) {
+  const S = sstate, toks = norm(S.q).split(/\s+/).filter(Boolean);
+  return R.filter((r) => (!S.a.size || r[4].some((a) => S.a.has(a)) || (S.a.has(-1) && r[5].length)) && (!S.ty.size || S.ty.has(sgOf(r[3]))) && (!S.s.size || r[5].some((c) => S.s.has(c))) && (!S.std.size || r[6].some((x) => S.std.has(x))) && (S.y == null || r[10] === S.y) && (!toks.length || toks.every((t) => norm(r[1] + ' ' + r[2] + ' ' + L.docs[r[0]].t).includes(t))));
+}
+function timeline(R, MS, opts = {}) {
+  const ys = R.map((r) => r[10]).filter(Boolean); const y0 = 1988, y1 = Math.max(2026, ...ys);
+  const n = y1 - y0 + 1, W = 1000, padL = 34, padR = 8, cw = (W - padL - padR) / n, H = 190, top = 46, base = top + H;
+  const by = {}; R.forEach((r) => { if (!r[10]) return; (by[r[10]] ||= Array(SG.length).fill(0))[sgOf(r[3])]++; });
+  const max = Math.max(1, ...Object.values(by).map((a) => a.reduce((x, y) => x + y, 0)));
+  const step = max > 400 ? 200 : max > 200 ? 100 : max > 80 ? 40 : max > 40 ? 20 : max > 16 ? 10 : 5;
+  const x = (y) => padL + (y - y0) * cw;
+  let g = '';
+  for (let v = step; v <= max; v += step) { const yy = base - (v / max) * H; g += `<line x1="${padL}" x2="${W - padR}" y1="${yy}" y2="${yy}" class="gl"/><text x="${padL - 6}" y="${yy + 4}" class="ax" text-anchor="end">${v}</text>`; }
+  for (let y = y0; y <= y1; y++) {
+    const a = by[y]; if (a) { let acc = 0; a.forEach((v, gi) => { if (!v) return; const h = (v / max) * H; g += `<rect x="${x(y) + 1.5}" y="${base - acc - h}" width="${cw - 3}" height="${h}" fill="${SG[gi][2]}" rx="1.5"><title>${y}: ${v} ${SG[gi][0].toLowerCase()}</title></rect>`; acc += h; });
+      g += `<rect x="${x(y)}" y="${top}" width="${cw}" height="${H}" fill="transparent" class="yhit${sstate.y === y ? ' on' : ''}" data-sy="${y}"><title>${y}: ${a.reduce((p, q) => p + q, 0)} recommendations. Click to show only this year.</title></rect>`; }
+    if ((y - y0) % (n > 30 ? 4 : 2) === 0 || y === y1) g += `<text x="${x(y) + cw / 2}" y="${base + 16}" class="ax" text-anchor="middle">${y}</text>`;
+  }
+  if (sstate.y) g += `<rect x="${x(sstate.y)}" y="${top}" width="${cw}" height="${H}" class="ysel"/>`;
+  if (opts.cum) { let acc = 0; const tot = Object.values(by).reduce((p, a) => p + a.reduce((u, v) => u + v, 0), 0) || 1; const pts = []; for (let y = y0; y <= y1; y++) { acc += (by[y] || []).reduce((u, v) => u + v, 0); pts.push(`${x(y) + cw / 2},${base - (acc / tot) * H}`); }
+    g += `<polyline points="${pts.join(' ')}" class="cum"/><text x="${W - padR - 4}" y="${top - 6}" class="cuml" text-anchor="end">running total: ${num(tot)}</text>`; }
+  const lanes = {}; MS.forEach((m, j) => { const k = m[0]; lanes[k] = (lanes[k] || 0) + 1; const lv = lanes[k] - 1; const cx = x(m[0]) + cw / 2, cy = 30 - lv * 0;
+    g += `<line x1="${cx}" x2="${cx}" y1="${cy}" y2="${base}" class="msl"/><g class="msd" data-ms="${j}"><rect x="${cx - 7}" y="${cy - 7 - lv * 16}" width="14" height="14" transform="rotate(45 ${cx} ${cy - lv * 16})"/><text x="${cx}" y="${cy + 4 - lv * 16}" text-anchor="middle">${j + 1}</text><title>${m[0]}: ${esc(m[1])}</title></g>`; });
+  const maxLane = Math.max(1, ...Object.values(lanes));
+  const vbTop = -Math.max(0, (maxLane - 1) * 16);
+  return `<svg class="tl" viewBox="0 ${vbTop} ${W} ${base + 26 - vbTop}" role="img" aria-label="Recommendations per year, with the dates the Commission adopted its standards">${g}</svg>
+  <div class="legend">${SG.map(([n, , c], gi) => `<button class="lg ${sstate.ty.has(gi) ? 'on' : ''}" data-sty="${gi}"><i style="background:${c}"></i>${n}</button>`).join('')}<span class="lg"><i class="dia"></i>Standard adopted</span></div>`;
+}
+function stdRows(R, MS) {
+  const c = {}, first = {}, per = {};
+  R.forEach((r) => r[6].forEach((s) => { c[s] = (c[s] || 0) + 1; if (r[10]) { first[s] = Math.min(first[s] || 9999, r[10]); ((per[s] ||= {})[r[10]] = (per[s][r[10]] || 0) + 1); } }));
+  const rows = Object.keys(c).map(Number).sort((a, b) => c[b] - c[a]).slice(0, 14);
+  if (!rows.length) return '<p class="note">No recommendation in this set names a treaty or soft-law text.</p>';
+  const y0 = 1988, y1 = 2026, W = 300;
+  const adopt = {}; STD.ms.forEach((m) => m[4].forEach((s) => (adopt[s] = Math.min(adopt[s] || 9999, m[0]))));
+  return `<div class="stdt">${rows.map((s) => { const p = per[s] || {}; const mx = Math.max(1, ...Object.values(p));
+    const ticks = Object.entries(p).map(([y, v]) => `<circle cx="${((y - y0) / (y1 - y0)) * (W - 8) + 4}" cy="11" r="${1.6 + 4.4 * Math.sqrt(v / mx)}"/>`).join('');
+    const ad = adopt[s] ? `<rect class="ad" x="${((adopt[s] - y0) / (y1 - y0)) * (W - 8) + 1}" y="4" width="6" height="6" transform="rotate(45 ${((adopt[s] - y0) / (y1 - y0)) * (W - 8) + 4} 7)"/>` : '';
+    return `<button class="stdr ${sstate.std.has(s) ? 'on' : ''}" data-sstd="${s}"><span class="nm">${esc(shortStd(STD.std[s]))}</span><span class="ct">${num(c[s])}</span><span class="fy">${first[s] ? 'since ' + first[s] : ''}</span><svg viewBox="0 0 ${W} 22" class="strip">${ad}${ticks}</svg></button>`; }).join('')}
+    <div class="stdr axisrow"><span></span><span></span><span></span><span class="axl"><span>1988</span><span>2007</span><span>2026</span></span></div></div>`;
+}
+function chipsBlock(R) {
+  const ac = {}, sc = {}; R.forEach((r) => { r[4].forEach((a) => (ac[a] = (ac[a] || 0) + 1)); r[5].forEach((c) => (sc[c] = (sc[c] || 0) + 1)); });
+  const named = R.filter((r) => r[5].length).length;
+  const A = Object.keys(ac).map(Number).sort((a, b) => ac[b] - ac[a]);
+  const C = Object.keys(sc).sort((a, b) => sc[b] - sc[a]).slice(0, 24);
+  return `<div class="sec-h"><h3>To whom</h3><span class="note">One recommendation can be addressed to several</span></div>
+  <div class="chips">${named ? `<button class="chip ${sstate.a.has(-1) ? 'on' : ''}" data-sa="-1">A named state <em>${num(named)}</em></button>` : ''}${A.map((a) => `<button class="chip ${sstate.a.has(a) ? 'on' : ''}" data-sa="${a}">${esc(STD.addr[a])} <em>${num(ac[a])}</em></button>`).join('')}</div>
+  ${C.length ? `<div class="sec-h"><h3>States named most often</h3></div><div class="chips">${C.map((c) => `<button class="chip ${sstate.s.has(c) ? 'on' : ''}" data-ss="${c}">${flag(c, 'mini')} ${esc(L.countries[c]?.n || c)} <em>${num(sc[c])}</em></button>`).join('')}</div>` : ''}`;
+}
+function recItem(r) {
+  const d = L.docs[r[0]];
+  const st = r[5].map((c) => `<a class="cty" href="#c-${c}">${flag(c, 'mini')} ${esc(L.countries[c]?.n || c)}</a>`).join(' ');
+  const ad = r[4].map((a) => `<span class="tag ad">${esc(STD.addr[a])}</span>`).join('');
+  const sd = r[6].map((s) => `<span class="tag sd">${esc(shortStd(STD.std[s]))}</span>`).join('') + (r[7].length ? `<span class="tag sd">Charter art. ${r[7].slice(0, 6).join(', ')}</span>` : '');
+  const t = r[1].replace(/ … /, ' … ');
+  const parts = t.split(' … ');
+  const body = parts.length > 1 ? `<span class="lead">${esc(parts[0])}</span> ${esc(parts.slice(1).join(' … '))}` : esc(t);
+  return `<article class="rec"><div class="rmeta"><span class="sw" style="background:${SG[sgOf(r[3])][2]}"></span>${esc(STD.types[r[3]])}${r[10] ? ' · ' + r[10] : ''}${r[2] ? ' · ' + esc(r[2]) : ''}</div>
+  <p>${body}</p><div class="rtags">${st}${ad}${sd}</div>
+  <a class="src" href="${esc(href(d.u))}" target="_blank" rel="noopener">${esc(d.t.length > 150 ? d.t.slice(0, 150) + '…' : d.t)}</a></article>`;
+}
+function msList(MS) {
+  if (!MS.length) return '';
+  return `<div class="sec-h"><h3>Standards adopted</h3><span class="note">The numbers match the gold markers on the timeline</span></div><ol class="msl2">${MS.map((m, j) => `<li><span class="n">${j + 1}</span><span class="y">${m[0]}</span><a href="${esc(href(L.docs[m[2]].u))}" target="_blank" rel="noopener">${esc(m[1])}</a></li>`).join('')}</ol>`;
+}
+function stdPage(kind, i) {
+  if (!needStd()) return stdLoading();
+  const key = kind + i; if (sstate.key !== key) { Object.assign(sstate, { key, q: '', y: null, shown: 30 }); ['a', 'ty', 's', 'std'].forEach((k) => sstate[k].clear()); }
+  const name = kind === 'th' ? L.themes[i]?.n : L.topics[i]?.n; if (!name) return notFound();
+  const R = recsFor(kind, i), MS = msFor(kind, i).slice().sort((a, b) => a[0] - b[0]);
+  const docs = new Set(R.map((r) => r[0])).size, ys = R.map((r) => r[10]).filter(Boolean);
+  const crumb = `<a href="#standards">Standard setting</a>${kind === 'tp' ? ' · Topics' : ''}`;
+  const sub = `<p>What the Commission has recommended on ${esc(name.toLowerCase().startsWith('the ') ? name : name.charAt(0).toLowerCase() + name.slice(1))}, to whom, and on the basis of which texts, read from the full text of its resolutions, concluding observations, decisions, mission and mechanism reports and soft law.</p>`;
+  const kv = `<div class="kv"><div><b>${num(R.length)}</b><span>recommendations</span></div><div><b>${num(docs)}</b><span>documents</span></div><div><b>${MS.length}</b><span>standards adopted</span></div>${ys.length ? `<div><b>${Math.min(...ys)}</b><span>earliest</span></div>` : ''}</div>`;
+  return head(crumb, name, sub, kv) + `<section class="band"><div class="wrap">
+  <div class="card tlcard"><div class="sec-h" style="margin-top:0"><h2>How the standard took shape</h2><span class="note">Bars: recommendations per year, by kind of document. Gold markers: the year the Commission adopted a guideline, general comment, declaration or set of principles on this subject.</span></div><div id="stl">${timeline(applyF(R), MS)}</div>${msList(MS)}</div>
+  <div class="stdgrid"><div class="card"><div class="sec-h" style="margin-top:0"><h3>Texts the recommendations rely on</h3><span class="note">Dots: citations per year. Diamond: year of adoption</span></div><div id="sst">${stdRows(applyF(R), MS)}</div></div>
+  <div class="card" id="sch">${chipsBlock(R)}</div></div>
+  <div class="sec-h"><h2>The recommendations</h2>${kind === 'th' ? `<a class="btn ghost" href="#h-${i}">All documents on this theme</a>` : `<a class="btn ghost" href="#t-${i}">All documents on this topic</a>`}</div>
+  <form class="search" id="ssf" style="max-width:640px"><input type="search" id="ssq" placeholder="Search these recommendations" aria-label="Search these recommendations" value="${esc(sstate.q)}"></form>
+  <div class="bar"><span class="count" id="scnt"></span><button class="btn ghost" id="sclr" hidden>Clear filters</button><button class="btn gold" id="scsv">Download (CSV)</button></div>
+  <div id="sres"></div></div></section>`;
+}
+function renderStd() {
+  const [, kind, i] = location.hash.match(/^#s([hp])-(\d+)$/) || []; if (!kind) return;
+  const K = kind === 'h' ? 'th' : 'tp'; const R = recsFor(K, i), F = applyF(R), MS = msFor(K, i).slice().sort((a, b) => a[0] - b[0]);
+  $('#stl').innerHTML = timeline(F, MS) + msList(MS); $('#sst').innerHTML = stdRows(F, MS);
+  const S = sstate, any = S.a.size || S.ty.size || S.s.size || S.std.size || S.y != null || S.q;
+  $('#sclr').hidden = !any;
+  $('#scnt').textContent = `${num(F.length)} ${F.length === 1 ? 'recommendation' : 'recommendations'}${any ? ' match the filters' : ''}${S.y ? ' in ' + S.y : ''}`;
+  const sorted = F.slice().sort((a, b) => (b[10] || 0) - (a[10] || 0));
+  $('#sres').innerHTML = (sorted.slice(0, S.shown).map(recItem).join('') || '<div class="empty">Nothing matches.</div>') + (sorted.length > S.shown ? `<p style="text-align:center"><button class="btn ghost" id="smore">Show ${Math.min(30, sorted.length - S.shown)} more</button></p>` : '');
+  const mo = $('#smore'); if (mo) mo.addEventListener('click', () => { S.shown += 30; renderStd(); });
+  $('#app').querySelectorAll('[data-sa],[data-ss]').forEach((b) => b.classList.toggle('on', b.dataset.sa != null ? S.a.has(+b.dataset.sa) : S.s.has(b.dataset.ss)));
+}
+function bindStd() {
+  if (!window.STD || !$('#sres')) return;
+  renderStd();
+  $('#ssq').addEventListener('input', () => { sstate.q = $('#ssq').value; sstate.shown = 30; renderStd(); });
+  $('#ssf').addEventListener('submit', (e) => e.preventDefault());
+  $('#sclr').addEventListener('click', () => { ['a', 'ty', 's', 'std'].forEach((k) => sstate[k].clear()); sstate.y = null; sstate.q = ''; $('#ssq').value = ''; renderStd(); });
+  $('#scsv').addEventListener('click', () => {
+    const [, kind, i] = location.hash.match(/^#s([hp])-(\d+)$/); const F = applyF(recsFor(kind === 'h' ? 'th' : 'tp', i));
+    const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const lines = [['Year', 'Kind of document', 'Recommendation', 'Heading', 'Addressed to', 'States named', 'Texts cited', 'Charter articles', 'Document', 'Link'].map(q).join(',')].concat(F.map((r) => [r[10] || '', STD.types[r[3]], r[1], r[2], r[4].map((a) => STD.addr[a]).join('; '), r[5].map((c) => L.countries[c]?.n || c).join('; '), r[6].map((s) => STD.std[s]).join('; '), r[7].join(', '), L.docs[r[0]].t, href(L.docs[r[0]].u)].map(q).join(',')));
+    saveFile('achpr-recommendations-' + norm(kind === 'h' ? L.themes[i].n : L.topics[i].n).replace(/\W+/g, '-') + '.csv', '﻿' + lines.join('\r\n'));
+  });
+  $('#app').addEventListener('click', stdClick);
+}
+function stdClick(e) {
+  const b = e.target.closest('[data-sa],[data-ss],[data-sty],[data-sstd],[data-sy]'); if (!b) return; e.preventDefault();
+  const S = sstate, tg = (set, v) => (set.has(v) ? set.delete(v) : set.add(v));
+  if (b.dataset.sa != null) tg(S.a, +b.dataset.sa); else if (b.dataset.ss) tg(S.s, b.dataset.ss); else if (b.dataset.sty != null) tg(S.ty, +b.dataset.sty); else if (b.dataset.sstd != null) tg(S.std, +b.dataset.sstd); else if (b.dataset.sy) S.y = S.y === +b.dataset.sy ? null : +b.dataset.sy;
+  S.shown = 30; renderStd();
+}
+function standardsPage() {
+  if (!needStd()) return stdLoading();
+  Object.assign(sstate, { key: 'all', q: '', y: null }); ['a', 'ty', 's', 'std'].forEach((k) => sstate[k].clear());
+  const R = STD.recs, docs = new Set(R.map((r) => r[0])).size;
+  const byTh = L.themes.map((t, i) => [t, i, R.filter((r) => r[8].includes(i)).length, STD.ms.filter((m) => m[3].includes(i)).length]).filter((x) => x[2] >= 10).sort((a, b) => b[2] - a[2]);
+  const tpc = {}; R.forEach((r) => r[9].forEach((t) => (tpc[t] = (tpc[t] || 0) + 1)));
+  const tps = Object.keys(tpc).map(Number).filter((t) => tpc[t] >= 15).sort((a, b) => tpc[b] - tpc[a]).slice(0, 48);
+  const sub = `<p>Over almost forty years the Commission has told states, the African Union and others what the African Charter requires of them. This section gathers those recommendations from the full text of its documents, sorts them by subject, and shows when each body of standards took written form.</p>`;
+  const kv = `<div class="kv"><div><b>${num(R.length)}</b><span>recommendations</span></div><div><b>${num(docs)}</b><span>documents</span></div><div><b>${STD.ms.length}</b><span>standards adopted since 1989</span></div></div>`;
+  return head('', 'Standard setting', sub, kv) + `<section class="band"><div class="wrap">
+  <div class="card tlcard"><div class="sec-h" style="margin-top:0"><h2>Four decades of standards</h2><span class="note">Bars: recommendations per year across all subjects. Gold markers: guidelines, general comments, declarations and principles adopted by the Commission.</span></div>${timeline(R, STD.ms.slice().sort((a, b) => a[0] - b[0]))}${msList(STD.ms.slice().sort((a, b) => a[0] - b[0]))}</div>
+  <div class="sec-h"><h2>By theme</h2><span class="note">Each page shows what was recommended, to whom, and on which texts</span></div>
+  <div class="grid">${byTh.map(([t, i, n, m]) => `<a class="tile" href="#sh-${i}"><div><b>${esc(t.n)}</b><span>${num(n)} recommendations${m ? ` · ${m} standard${m > 1 ? 's' : ''} adopted` : ''}</span></div></a>`).join('')}</div>
+  <div class="sec-h"><h2>By topic</h2><span class="note">Narrower subjects with at least 15 recommendations</span></div>
+  <div class="grid">${tps.map((t) => `<a class="tile ${L.topics[t].o ? '' : 'new'}" href="#sp-${t}"><div><b>${esc(L.topics[t].n)}</b><span>${num(tpc[t])} recommendations</span></div></a>`).join('')}</div>
+  <div class="card" style="margin-top:40px;max-width:900px"><h3>How this was built</h3>
+  <p>Every PDF in the record was read to the last page, with scanned documents put through text recognition. In each resolution, press release and statement, the operative paragraphs were kept: those that open with "calls on", "urges", "requests", "recommends", "encourages", "appeals to", "condemns" and similar. In concluding observations, decisions, mission and mechanism reports, studies and soft law, the recommendations or operative section was located and split into its numbered paragraphs and sub-items.</p>
+  <p>Each recommendation is filed under the themes and topics its own wording deals with, and under its document's themes when its wording alone is too short to tell. The addressee is read from the words after the verb ("urges the Government of Kenya", "calls on States Parties", "requests the AU Peace and Security Council"). The texts relied on are the named treaties, protocols, guidelines and general comments, plus the Charter articles cited.</p>
+  <p>The adoption years of the ${STD.ms.length} standards were checked one by one, because the dates on achpr.au.int are often upload dates. Recommendation years are the dates of their documents as published.</p>
+  <p class="note">This is software reading, checked by hand on samples. Expect some misfiled or partial items, and some recommendations missed where a document is badly scanned or set out in an unusual way. Each item links to its source, which is authoritative. Concluding observations from the early years whose text is not online are absent.</p></div>
+  </div></section>`;
+}
+
+function notFound() { return `<section class="band"><div class="wrap empty">This entry is not in the record. <a href="#home">Back to the start</a></div></section>`; }
+
+function route() {
+  const h = location.hash.slice(1) || 'home';
+  $('#app').removeEventListener('click', onExploreClick); $('#app').removeEventListener('click', stdClick);
+  document.querySelectorAll('#nav a').forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + h.split('-')[0] || (h.startsWith('c-') && a.hash === '#countries') || (h.startsWith('s-') && a.hash === '#sessions') || (h.startsWith('m-') && a.hash === '#mechanisms') || ((h.startsWith('t-') || h.startsWith('h-')) && a.hash === '#topics') || (/^s[hp]-/.test(h) && a.hash === '#standards') || (h === 'gaps' && a.hash === '#about')));
+  const m = h.match(/^([a-z]+)-([A-Za-z0-9]+)$/);
+  let html;
+  if (h === 'explore') html = explore();
+  else if (h === 'countries') html = countriesPage();
+  else if (h === 'sessions') html = sessionsPage();
+  else if (h === 'mechanisms') html = mechsPage();
+  else if (h === 'topics') html = topicsPage();
+  else if (h === 'about') html = aboutPage();
+  else if (h === 'gaps') html = gapsPage();
+  else if (h === 'inventory') html = inventoryPage();
+  else if (h === 'standards') html = standardsPage();
+  else if (m && m[1] === 'sh') html = stdPage('th', m[2]);
+  else if (m && m[1] === 'sp') html = stdPage('tp', m[2]);
+  else if (m && m[1] === 'c') html = countryPage(m[2]);
+  else if (m && m[1] === 's') html = sessionPage(m[2]);
+  else if (m && m[1] === 'm') html = mechPage(m[2]);
+  else if (m && m[1] === 't') html = topicPage(m[2]);
+  else if (m && m[1] === 'h') html = themePage(m[2]);
+  else if (m && m[1] === 'y') html = typePage(m[2]);
+  else html = home();
+  $('#app').innerHTML = html;
+  window.scrollTo(0, 0);
+  if (h === 'explore') bindExplore();
+  if (h === 'inventory') bindInv();
+  if (/^s[hp]-/.test(h)) bindStd();
+  const mb = $('#app .mapbox'); if (mb) wireMap(mb, mapSvg().counts);
+  const hs = $('#hs'); if (hs) hs.addEventListener('submit', (e) => { e.preventDefault(); goExplore(); state.q = $('#hq').value.trim(); if (location.hash === '#explore') route(); });
+}
+document.addEventListener('click', (e) => {
+  const tb = e.target.closest('[data-ttab]'); if (tb) { state.ttab = tb.dataset.ttab; route(); return; }
+  const rerender = () => { if (location.hash === '#explore') { renderExplore(); } else { const y = scrollY; route(); scrollTo(0, y); } };
+  const al = e.target.closest('[data-also]'); if (al) { state.also = !state.also; rerender(); return; }
+  const ts = e.target.closest('[data-tsrc]'); if (ts) { state.tsrc = ts.dataset.tsrc; state.f.tp.clear(); rerender(); return; }
+  const a = e.target.closest('[data-more],[data-goc],[data-goty],[data-gov]'); if (!a) return; e.preventDefault();
+  if (a.dataset.gov) return goExplore('v', a.dataset.gov);
+  const h = location.hash.slice(1); const m = h.match(/^([a-z]+)-([A-Za-z0-9]+)$/);
+  if (a.dataset.goc) return goExplore('c', a.dataset.goc);
+  if (a.dataset.goty) return goExplore(null, null, a.dataset.goty);
+  const key = { c: 'c', s: 's', m: 'm', t: 'tp', h: 'th' }[m?.[1]];
+  goExplore(key, m?.[2], a.dataset.more);
+});
+window.addEventListener('hashchange', route);
+Promise.all([window.LIB || fetch('library.json').then((r) => r.json()), window.AFRICA_MAP || fetch('africa.json').then((r) => r.json())]).then(([lib, map]) => {
+  L = lib; MAP = map;
+  $('#built').textContent = `Index built on ${L.meta.built} from ${num(L.docs.length)} entries on achpr.au.int.`;
+  route();
+}).catch(() => { $('#app').innerHTML = '<div class="empty">The record could not be loaded. Please reload the page.</div>'; });
+}
+</script>
+</body>
+</html>

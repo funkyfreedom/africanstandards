@@ -1,0 +1,20 @@
+# African Standards
+
+Leading with human rights standards for the continent.
+
+An independent documentary tribute to the African Commission on Human and Peoples' Rights (ACHPR). It indexes the Commission's public documentation and puts its standard-setting work first: the guidelines, general comments, declarations and principles it has adopted since 1989, and the recommendations it has addressed to states, the African Union and others, read from the full text of its documents.
+
+This is not an official ACHPR or African Union site. Every entry links back to the Commission's own page or PDF on achpr.au.int, or to the ACHPR Digital Library (built with HURIDOCS), which remain the authoritative sources.
+
+## What is here
+
+- `index.html`: the whole site, a single static page with hash routes (no build step).
+- `library.js` / `library.json`: the index of 4,194 documents and pages: types, states, sessions, mechanisms, topics, themes, venues and the inventory.
+- `standards.js` / `standards.json`: the standard-setting data: recommendations with addressees, states named, texts cited and themes, plus the 33 adopted standards with checked adoption years.
+- `africa.js` / `africa.json`: the map outlines. `flags/`: state flags.
+- `inventory.csv`: activity-report items checked against what is published online.
+- `pipeline/`: the Python and Node scripts used to tag documents and extract recommendations. The scraped texts themselves are not in the repository.
+
+## Hosting
+
+Static files only. Serve the repository root (GitHub Pages or Cloudflare Pages). The `CNAME` file points GitHub Pages at africanstandards.org.
