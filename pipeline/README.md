@@ -2,7 +2,7 @@
 
 These are the scripts that built the data files at the root of the repository. They're kept as a record of how every tag, date and recommendation was produced, so anyone can check the method.
 
-They won't run from this repository alone. They ran in a working folder laid out like this:
+Apart from `prerender.py`, they won't run from this repository alone. They ran in a working folder laid out like this:
 
 ```
 site/      this repository (library.json, standards.json, index.html...)
@@ -40,10 +40,13 @@ The scraped pages and PDF texts aren't published here because they are the Commi
 - `map.mjs`: draws the Africa outlines in `africa.json` from world-atlas
 - `og-image.html`: the design the share image `og.png` was made from
 
-**5. Checks**
+**5. Pages**
+- `prerender.py`: saves every view of the site as its own HTML page and writes the sitemap. This one does run from the repository alone; see the main README
+
+**6. Checks**
 - `integrity.py`: checks every recommendation word for word against its source, plus duplicates, dates, states and citations
 - `sessions_check.py`: checks session dates against how the documents cite them
 - `layout_audit.py`: opens every route at phone and desktop widths and reports layout errors
-- `smoke.cjs` to `smoke6.cjs` and `mapshot.cjs`: quick tests that load the site in jsdom and check that each view renders
+- `smoke.cjs` to `smoke6.cjs` and `mapshot.cjs`: quick tests that loaded an earlier, single-file version of the site in jsdom and checked that each view rendered
 
 The results of the checks are written up in [`INTEGRITY.md`](../INTEGRITY.md).

@@ -8,7 +8,8 @@ This is not an official ACHPR or African Union site. Every entry links back to t
 
 ## What is here
 
-- `index.html`: the whole site, a single static page with hash routes (no build step).
+- `src/index.html`, `app.js` and `app.css`: the site itself. It's one app that draws each view in the browser from the data files.
+- `index.html` and the folders `states/`, `sessions/`, `standards/`, `topics/`, `themes/`, `types/`, `mechanisms/`, `explore/`, `about/`, `gaps/`, `inventory/` and `missing/`: every view saved as its own page, so each one has a real address (for example `/states/kenya/`) that search engines, link previews and people can use. They're generated: don't edit them by hand. `sitemap.xml` lists them all.
 - `library.js` / `library.json`: the index of 4,194 documents and pages: types, states, sessions, mechanisms, topics, themes, venues and the inventory.
 - `standards.js` / `standards.json`: the standard-setting data: recommendations with addressees, states named, texts cited and themes, plus the 33 adopted standards with checked adoption years.
 - `africa.js` / `africa.json`: the map outlines. `flags/`: state flags.
@@ -18,9 +19,20 @@ This is not an official ACHPR or African Union site. Every entry links back to t
 - `INTEGRITY.md`: the data checks and what they found.
 - `CITATION.cff`: how to cite the data.
 
+## Updating the pages
+
+After changing `src/index.html`, `app.js`, `app.css` or the data files, regenerate the saved pages:
+
+```
+pip install playwright && python3 -m playwright install chromium
+python3 pipeline/prerender.py
+```
+
+It opens the app in headless Chrome, visits every view reachable by a link (404 at the moment), saves each one with its own title, description and canonical address, and rewrites `sitemap.xml` and `robots.txt`. Old links in the form `africanstandards.org/#c-KE` still work: the app moves them to the new address.
+
 ## Hosting
 
-Static files only, no build step. Hosted on Cloudflare Pages: framework preset "None", build command empty, build output directory `/` (the repository root). The custom domain africanstandards.org is set in the Pages project under Custom domains.
+Static files only, nothing to build on the server. Hosted on Cloudflare Pages: framework preset "None", build command empty, build output directory `/` (the repository root). The custom domain africanstandards.org is set in the Pages project under Custom domains. Keep the site without a `404.html`: Cloudflare then sends any unknown address to the app, which says the entry is not in the record.
 
 ## Who made this, and licence
 
