@@ -18,3 +18,16 @@ This is not an official ACHPR or African Union site. Every entry links back to t
 ## Hosting
 
 Static files only, no build step. Hosted on Cloudflare Pages: framework preset "None", build command empty, build output directory `/` (the repository root). The custom domain africanstandards.org is set in the Pages project under Custom domains.
+
+## Who made this, and licence
+
+Made by Daniel D'Esposito, November 2026, in support of the African Commission on Human and Peoples' Rights. I'm happy to hand the site, its data and this source code over to the ACHPR at any time.
+
+Until then it is in the public domain:
+
+- **Code** (`index.html`, `pipeline/`): the Unlicense, see `LICENSE`.
+- **Data** (`library.*`, `standards.*`, `inventory.csv`, `africa.*`): the index, tags, extracted recommendations and checks are dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+
+The Commission's own documents, which every entry links to, remain the Commission's.
+
+Contact: daniel.esposito@gmail.com
