@@ -21,7 +21,7 @@ Static files only, no build step. Hosted on Cloudflare Pages: framework preset "
 
 ## Who made this, and licence
 
-Made by Daniel D'Esposito, November 2026, in support of the African Commission on Human and Peoples' Rights. I'm happy to hand the site, its data and this source code over to the ACHPR at any time.
+Made by Daniele D'Esposito, November 2026, in support of the African Commission on Human and Peoples' Rights. I'm happy to hand the site, its data and this source code over to the ACHPR at any time.
 
 Until then it is in the public domain:
 
