@@ -1,7 +1,7 @@
 import json,sys,collections
 from playwright.sync_api import sync_playwright
 L=json.load(open('library.json')); S=json.load(open('standards.json'))
-routes=['home','standards','countries','sessions','mechanisms','topics','explore','inventory','about','gaps']
+routes=['missing','home','standards','countries','sessions','mechanisms','topics','explore','inventory','about','gaps']
 routes+=['sh-%d'%i for i in range(len(L['themes']))]+['h-%d'%i for i in range(len(L['themes']))]
 tpc=collections.Counter(t for r in S['recs'] for t in r[9]); routes+=['sp-%d'%t for t in tpc]
 routes+=['c-'+a for a in L['countries'] if a in json.load(open('africa.json'))]

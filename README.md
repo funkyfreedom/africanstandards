@@ -12,6 +12,7 @@ This is not an official ACHPR or African Union site. Every entry links back to t
 - `library.js` / `library.json`: the index of 4,194 documents and pages: types, states, sessions, mechanisms, topics, themes, venues and the inventory.
 - `standards.js` / `standards.json`: the standard-setting data: recommendations with addressees, states named, texts cited and themes, plus the 33 adopted standards with checked adoption years.
 - `africa.js` / `africa.json`: the map outlines. `flags/`: state flags.
+- The **Documentation gaps** page (`#missing`, linked in the footer) lists what the record should hold and does not, for the Commission's archive: items named in the activity reports but not online, pages on achpr.au.int with no document attached, unreadable files and addresses that returned an error. It downloads as one CSV.
 - `inventory.csv`: activity-report items checked against what is published online.
 - `pipeline/`: the Python and Node scripts used to tag documents and extract recommendations. The scraped texts themselves are not in the repository.
 
