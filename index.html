@@ -3,7 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>African Standards</title>
+<title>African Standards: human rights standards of the African Commission</title>
+<meta name="description" content="The standards the African Commission on Human and Peoples' Rights has set since 1987: 33 guidelines, general comments and declarations, and thousands of recommendations to states, with a map and a search of the full record.">
+<meta name="theme-color" content="#08391c">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://africanstandards.org/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="African Standards">
+<meta property="og:title" content="African Standards: leading with human rights standards for the continent">
+<meta property="og:description" content="What the African Commission on Human and Peoples' Rights has asked of states since 1987: 33 standards adopted and thousands of recommendations, searchable by state, theme and year.">
+<meta property="og:url" content="https://africanstandards.org/">
+<meta property="og:image" content="https://africanstandards.org/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Map of Africa beside a chart of the African Commission's recommendations per year, with gold markers for each standard adopted">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="African Standards">
+<meta name="twitter:description" content="Leading with human rights standards for the continent.">
+<meta name="twitter:image" content="https://africanstandards.org/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -12,7 +31,7 @@
    COLOUR and TYPE: AU green field, gold accents, clean white paper; Plus Jakarta Sans titles, Inter text. */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#08170f);--paper:light-dark(#f3f6f1,#0e2318);--paper2:light-dark(#e9f0e7,#13301f);--ink:light-dark(#0c1f14,#eaf2ec);--mute:light-dark(#536758,#a5b9ab);
---g:#167a3e;--g2:light-dark(#0e5a2c,#3fb06d);--deep:#08391c;--gold:#e0ae2a;--gold2:light-dark(#9a700a,#f0c656);--goldbg:light-dark(#fdf4dc,#2c2510);--line:light-dark(#dde6dc,#1f3a2a);
+--g:#167a3e;--g2:light-dark(#0e5a2c,#3fb06d);--deep:#08391c;--gold:#e0ae2a;--gold2:light-dark(#765300,#f0c656);--goldbg:light-dark(#fdf4dc,#2c2510);--line:light-dark(#dde6dc,#1f3a2a);
 --m0:light-dark(#e7efe6,#15301f);--m1:light-dark(#bcdcc4,#1c4a2e);--m2:light-dark(#7cc095,#26703f);--m3:light-dark(#36a05f,#36a05f);--m4:light-dark(#0e6a31,#6fd197);
 --r:16px;--sh:0 1px 2px rgba(8,40,20,.06),0 12px 32px -18px rgba(8,40,20,.35)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -156,7 +175,7 @@ ol.msl2 .n{font:800 11px Inter,sans-serif;background:var(--gold);color:#3a2a00;b
 .stdr .ct{font-weight:700;text-align:right}.stdr .fy{font-size:12.5px;color:var(--mute)}
 .stdr .strip{width:100%;height:22px}.stdr .strip circle{fill:var(--g2);opacity:.75}.stdr .strip .ad{fill:var(--gold);stroke:var(--deep);stroke-width:.6}
 .stdr.axisrow{border:0;min-height:20px;cursor:default}.stdr.axisrow:hover{background:none}.axl{display:flex;justify-content:space-between;font-size:11px;color:var(--mute)}
-@media(max-width:560px){.stdr{grid-template-columns:minmax(0,1fr) 40px;}.stdr .fy,.stdr .strip,.axl{display:none}}
+@media(max-width:560px){.axl{display:none}}
 .chips .chip em{font-style:normal;color:var(--mute);font-size:12.5px}.chip.on em{color:inherit}
 .rec{border:1px solid var(--line);border-radius:var(--r);padding:16px 20px;margin-bottom:12px;background:var(--bg)}
 .rec p{margin:6px 0 10px;max-width:90ch}.rec .lead{color:var(--mute)}
@@ -175,20 +194,51 @@ details.msd2{margin-top:14px}details.msd2 summary{cursor:pointer;font-weight:700
 .grid.dom .domt{align-items:flex-start}.domt small{display:block;margin-top:6px;font-size:12.5px;color:var(--gold2);line-height:1.4}
 .hb>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(60px,1.2fr) 52px;gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line);font-size:14px}
 .hb i{display:block;height:10px;border-radius:6px;background:var(--g2)}.hb b{text-align:right}
+
+.skip{position:absolute;left:12px;top:-60px;z-index:50;background:#ffd21f;color:#1f1700;font-weight:800;padding:10px 16px;border-radius:10px;text-decoration:none}.skip:focus{top:10px}
+.brand img{flex:none;border-radius:8px}
+.ssm,.menu{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tlwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}.swipe{display:none}
+details.tlt{margin-top:10px}details.tlt summary{cursor:pointer;font-weight:600;color:var(--g2);padding:6px 0}
+.tblw{overflow-x:auto}.tblw table{border-collapse:collapse;font-size:13.5px;min-width:640px}.tblw th,.tblw td{border-bottom:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}.tblw thead th{font-size:12.5px;color:var(--mute)}
+a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#app:focus,#app h1:focus{outline:none}
+@media(max-width:980px){
+ .mast .wrap{flex-wrap:wrap;gap:6px;padding:8px 10px}
+ .brand small{display:none}.brand b{font-size:16px;white-space:nowrap}.brand{gap:8px}.brand img{width:28px;height:28px}
+ .ssm{display:inline-flex;align-items:center;margin-left:auto;background:#ffd21f;color:#1f1700;font-weight:800;border-radius:999px;padding:0 14px;min-height:44px;text-decoration:none;font-size:14.5px}
+ .menu{display:inline-flex;background:var(--paper);color:var(--ink);border:1px solid var(--line);min-height:44px;min-width:44px;padding:0 12px;font-size:18px;justify-content:center}.menu .mt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ .ssm{padding:0 11px!important;font-size:13.5px!important;white-space:nowrap}
+ nav.top{display:none;width:100%;margin:0;padding:6px 0 8px;flex-direction:column}nav.top.open{display:flex}
+ nav.top a{min-height:46px;font-size:16px}nav.top a.ss{display:none}
+}
+@media(max-width:760px){.tl{min-width:720px}.swipe{display:block;margin:4px 0 0}}
+@media(max-width:980px){
+ .stdr{grid-template-columns:minmax(0,1fr) 40px}.stdr .strip{display:block;grid-column:1/-1;height:18px}.stdr .fy{display:block;grid-column:1/-1;margin-top:-6px}
+ .band{padding-left:16px;padding-right:16px}
+ h1{font-size:clamp(30px,8.5vw,40px)}
+ .chip,.tag,.opt,.lg{min-height:40px}
+}
+@media(max-width:370px){.brand b{font-size:14.5px}.ssm{padding:0 9px!important;font-size:13px!important}}
 </style>
 </head>
 <body>
+<a class="skip" href="#app" id="skip">Skip to content</a>
 <header class="mast"><div class="wrap">
-  <a class="brand" href="#home" aria-label="African Standards, home"><i></i>
+  <a class="brand" href="#home" aria-label="African Standards, home"><img src="favicon.svg" alt="" width="30" height="30">
     <span><b>African Standards</b><small>Human rights standards of the African Commission on Human and Peoples' Rights</small></span>
   </a>
-  <nav class="top" id="nav">
+  <a href="#explore" class="ssm">Super search</a>
+  <button class="menu" id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span aria-hidden="true">☰</span><span class="mt">Menu</span></button>
+  <nav class="top" id="nav" aria-label="Main">
     <a href="#standards">Standards</a><a href="#countries">States</a><a href="#topics">Topics</a><a href="#sessions">Sessions</a><a href="#mechanisms">Mechanisms</a><a href="#inventory">Inventory</a><a href="#about">About</a><a href="#explore" class="ss">Super search</a>
   </nav>
 </div></header>
-<main id="app"><div id="loading">Opening the record…</div></main>
+<main id="app" tabindex="-1"><div id="loading">Opening the record…</div></main>
 <footer class="band"><div class="wrap">
   <p><b>African Standards</b> is an independent documentary tribute, built from the public documentation of the African Commission on Human and Peoples' Rights at <a href="https://achpr.au.int/en">achpr.au.int</a>. It is not an official ACHPR or African Union site. Every entry links back to the Commission's own page or PDF, which remain the authoritative source. Some documents come from the Commission's <a href="https://achpr-library.uwazi.io/">ACHPR Digital Library</a>, built with HURIDOCS.</p>
+  <p class="note">Built to work well on phones and to be accessible to everyone: it can be used with a keyboard alone and with screen readers, keeps text contrast readable in light and dark mode, respects reduced-motion settings, and aims to meet WCAG 2.2 AA. Charts come with their figures as tables.</p>
   <p class="note"><span id="built"></span> <a href="#inventory">Inventory of missing documents</a> · <a href="#gaps">Gaps in the crawl</a></p>
 </div></footer>
 <script src="library.js"></script>
@@ -358,7 +408,7 @@ function renderExplore() {
     let arr = Object.entries(c);
     arr.sort(k === 'y' ? (a, b) => b[0].localeCompare(a[0]) : (a, b) => b[1] - a[1]);
     if (!arr.length) return '';
-    return `<details class="facet" ${state.f[k].size || ['ty', 'c', 'th'].includes(k) ? 'open' : ''}><summary>${n}</summary><div class="opts">${arr.map(([v, cnt]) => `<button class="opt ${state.f[k].has(v) ? 'on' : ''}" data-k="${k}" data-v="${esc(v)}"><span>${k === 'c' || k === 'v' ? flag(v, 'mini') + ' ' : ''}${k === 'tp' ? `<i class="dot ${L.topics[v].o ? 'of' : 'nw'}"></i>` : ''}${esc(label(k, v))}</span><em>${num(cnt)}</em></button>`).join('')}</div></details>`;
+    return `<details class="facet" ${state.f[k].size || ['ty', 'c', 'th'].includes(k) ? 'open' : ''}><summary>${n}</summary><div class="opts">${arr.map(([v, cnt]) => `<button class="opt ${state.f[k].has(v) ? 'on' : ''}" aria-pressed="${state.f[k].has(v)}" data-k="${k}" data-v="${esc(v)}"><span>${k === 'c' || k === 'v' ? flag(v, 'mini') + ' ' : ''}${k === 'tp' ? `<i class="dot ${L.topics[v].o ? 'of' : 'nw'}"></i>` : ''}${esc(label(k, v))}</span><em>${num(cnt)}</em></button>`).join('')}</div></details>`;
   }).join('');
 }
 function bindExplore() {
@@ -592,8 +642,10 @@ function timeline(R, MS, opts = {}) {
     g += `<line x1="${cx}" x2="${cx}" y1="${cy}" y2="${base}" class="msl"/><g class="msd" data-ms="${j}"><rect x="${cx - 7}" y="${cy - 7 - lv * 16}" width="14" height="14" transform="rotate(45 ${cx} ${cy - lv * 16})"/><text x="${cx}" y="${cy + 4 - lv * 16}" text-anchor="middle">${j + 1}</text><title>${m[0]}: ${esc(m[1])}</title></g>`; });
   const maxLane = Math.max(1, ...Object.values(lanes));
   const vbTop = -Math.max(0, (maxLane - 1) * 16);
-  return `<svg class="tl" viewBox="0 ${vbTop} ${W} ${base + 26 - vbTop}" role="img" aria-label="Recommendations per year, with the dates the Commission adopted its standards">${g}</svg>
-  <div class="legend">${SG.map(([n, , c], gi) => `<button class="lg ${sstate.ty.has(gi) ? 'on' : ''}" data-sty="${gi}"><i style="background:${c}"></i>${n}</button>`).join('')}<span class="lg"><i class="dia"></i>Standard adopted</span></div>`;
+  const yrs = Object.keys(by).map(Number).sort((p, q) => p - q);
+  const table = `<details class="tlt"><summary>Show the figures as a table</summary><div class="tblw"><table><caption class="sr">Recommendations per year by kind of document</caption><thead><tr><th scope="col">Year</th>${SG.map(([n]) => `<th scope="col">${n}</th>`).join('')}<th scope="col">Total</th><th scope="col">Standards adopted</th></tr></thead><tbody>${yrs.map((y) => `<tr><th scope="row">${y}</th>${by[y].map((v) => `<td>${v || ''}</td>`).join('')}<td><b>${by[y].reduce((p, q) => p + q, 0)}</b></td><td>${MS.filter((m) => m[0] === y).map((m) => esc(m[1])).join('; ')}</td></tr>`).join('')}</tbody></table></div></details>`;
+  return `<div class="tlwrap"><svg class="tl" viewBox="0 ${vbTop} ${W} ${base + 26 - vbTop}" role="img" aria-label="Chart: recommendations per year from ${y0} to ${y1}, with gold markers for the ${MS.length} standards adopted. The figures are in the table below the chart.">${g}</svg></div><p class="note swipe" aria-hidden="true">Swipe the chart sideways to see every year.</p>
+  <div class="legend">${SG.map(([n, , c], gi) => `<button class="lg ${sstate.ty.has(gi) ? 'on' : ''}" data-sty="${gi}"><i style="background:${c}"></i>${n}</button>`).join('')}<span class="lg"><i class="dia"></i>Standard adopted</span></div>${table}`;
 }
 function stdRows(R, MS) {
   const c = {}, first = {}, per = {};
@@ -654,14 +706,15 @@ function stdPage(kind, i) {
 function renderStd() {
   const [, kind, i] = location.hash.match(/^#s([hp])-(\d+)$/) || []; if (!kind) return;
   const K = kind === 'h' ? 'th' : 'tp'; const R = recsFor(K, i), F = applyF(R), MS = msFor(K, i).slice().sort((a, b) => a[0] - b[0]);
-  $('#stl').innerHTML = timeline(F, MS) + msList(MS); $('#sst').innerHTML = stdRows(F, MS);
+  $('#stl').innerHTML = timeline(F, MS) + msList(MS); document.querySelectorAll('.tlwrap').forEach((w) => (w.scrollLeft = w.scrollWidth)); $('#sst').innerHTML = stdRows(F, MS);
   const S = sstate, any = S.a.size || S.ty.size || S.s.size || S.std.size || S.y != null || S.q;
   $('#sclr').hidden = !any;
   $('#scnt').textContent = `${num(F.length)} ${F.length === 1 ? 'recommendation' : 'recommendations'}${any ? ' match the filters' : ''}${S.y ? ' in ' + S.y : ''}`;
   const sorted = F.slice().sort((a, b) => (b[10] || 0) - (a[10] || 0));
   $('#sres').innerHTML = (sorted.slice(0, S.shown).map(recItem).join('') || '<div class="empty">Nothing matches.</div>') + (sorted.length > S.shown ? `<p style="text-align:center"><button class="btn ghost" id="smore">Show ${Math.min(30, sorted.length - S.shown)} more</button></p>` : '');
   const mo = $('#smore'); if (mo) mo.addEventListener('click', () => { S.shown += 30; renderStd(); });
-  $('#app').querySelectorAll('[data-sa],[data-ss]').forEach((b) => b.classList.toggle('on', b.dataset.sa != null ? S.a.has(+b.dataset.sa) : S.s.has(b.dataset.ss)));
+  $('#app').querySelectorAll('[data-sa],[data-ss]').forEach((b) => { const on = b.dataset.sa != null ? S.a.has(+b.dataset.sa) : S.s.has(b.dataset.ss); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+  $('#app').querySelectorAll('[data-sty],[data-sstd]').forEach((b) => b.setAttribute('aria-pressed', String(b.classList.contains('on'))));
 }
 function bindStd() {
   if (!window.STD || !$('#sres')) return;
@@ -734,6 +787,11 @@ function route() {
   else html = home();
   $('#app').innerHTML = html;
   window.scrollTo(0, 0);
+  document.querySelectorAll('#nav a').forEach((a) => a.classList.contains('on') ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  const h1 = $('#app h1'); document.title = (h === 'home' || !h1 ? 'African Standards: human rights standards of the African Commission' : h1.textContent + ' · African Standards');
+  if (route.ready && h1) { h1.setAttribute('tabindex', '-1'); h1.focus({ preventScroll: true }); } route.ready = true;
+  document.querySelectorAll('.tlwrap').forEach((w) => (w.scrollLeft = w.scrollWidth));
+  $('#nav').classList.remove('open'); $('#menu').setAttribute('aria-expanded', 'false');
   if (h === 'explore') bindExplore();
   if (h === 'inventory') bindInv();
   if (/^s[hp]-/.test(h)) bindStd();
@@ -754,6 +812,8 @@ document.addEventListener('click', (e) => {
   goExplore(key, m?.[2], a.dataset.more);
 });
 window.addEventListener('hashchange', route);
+$('#menu').addEventListener('click', () => { const o = $('#nav').classList.toggle('open'); $('#menu').setAttribute('aria-expanded', String(o)); });
+$('#skip').addEventListener('click', (e) => { e.preventDefault(); const t = $('#app h1') || $('#app'); t.setAttribute('tabindex', '-1'); t.focus(); });
 Promise.all([window.LIB || fetch('library.json').then((r) => r.json()), window.AFRICA_MAP || fetch('africa.json').then((r) => r.json())]).then(([lib, map]) => {
   L = lib; MAP = map;
   $('#built').textContent = `Index built on ${L.meta.built} from ${num(L.docs.length)} entries on achpr.au.int.`;

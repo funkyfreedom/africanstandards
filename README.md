@@ -17,4 +17,4 @@ This is not an official ACHPR or African Union site. Every entry links back to t
 
 ## Hosting
 
-Static files only. Serve the repository root (GitHub Pages or Cloudflare Pages). The `CNAME` file points GitHub Pages at africanstandards.org.
+Static files only, no build step. Hosted on Cloudflare Pages: framework preset "None", build command empty, build output directory `/` (the repository root). The custom domain africanstandards.org is set in the Pages project under Custom domains.
