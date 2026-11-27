@@ -146,7 +146,7 @@ details.grp{border:1px solid var(--line);border-radius:14px;padding:10px 16px;ma
 :root:where([data-theme=dark]) .st.miss{background:#3a1710;color:#ffb4a5}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .st.miss{background:#3a1710;color:#ffb4a5}}
 .sumgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:18px 0}
-.sum{border:1px solid var(--line);border-radius:var(--r);padding:16px;background:var(--bg)}.sum h4{margin:0 0 8px;font:700 16px "Plus Jakarta Sans",sans-serif}.sum div{display:flex;justify-content:space-between;font-size:14px;padding:2px 0}
+.sum{border:1px solid var(--line);border-radius:var(--r);padding:16px;background:var(--bg)}.sum h4{margin:0 0 8px;font:700 16px "Plus Jakarta Sans",sans-serif}.sum div{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;font-size:14px;padding:3px 0}.sum div .st{white-space:normal;text-align:left}.sum div b{flex:none}
 footer{background:var(--deep);color:#c2d8c8;font-size:14px}footer a{color:#fff}footer b{color:#fff}
 .empty{padding:40px;text-align:center;color:var(--mute)}
 .more{margin:18px auto;display:flex}
@@ -221,6 +221,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
  .chip,.tag,.opt,.lg{min-height:40px}
 }
 @media(max-width:370px){.brand b{font-size:14.5px}.ssm{padding:0 9px!important;font-size:13px!important}}
+
+.switch{white-space:normal;text-align:left;height:auto;min-height:44px}
+@media(max-width:560px){.btn{white-space:normal;text-align:center;justify-content:center;line-height:1.3;padding:10px 18px}}
+
+footer .note{color:#b9d0c0}footer .note a{color:#fff}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -469,14 +475,14 @@ function mechPage(i) {
   const m = L.mechs[i]; if (!m) return notFound();
   const docs = L.docs.filter((d) => (d.m || []).includes(+i));
   return head(`<a href="#mechanisms">Special mechanisms</a>`, m.n, '', `<div class="kv"><div><b>${num(docs.length)}</b><span>documents in the record</span></div></div>`) +
-  `<section class="band"><div class="wrap herogrid"><div>${m.about ? m.about.split('\n').map((p) => `<p>${esc(p)}</p>`).join('') : '<p class="note">The Commission\'s site gives no description for this mechanism.</p>'}<p class="note">Source: <a href="${esc(SITE + (m.u || '/en/special-mechanisms'))}" target="_blank" rel="noopener">achpr.au.int</a></p></div><div><div class="sec-h"><h3>Its documents by type</h3></div>${typeBars(docs)}</div></div></section>
+  `<section class="band"><div class="wrap herogrid"><div>${m.about ? (m.about.trim() + (/[.!?)"”]$/.test(m.about.trim()) ? '' : '…')).split('\n').map((p) => `<p>${esc(p)}</p>`).join('') : '<p class="note">The Commission\'s site gives no description for this mechanism.</p>'}<p class="note">Source: <a href="${esc(SITE + (m.u || '/en/special-mechanisms'))}" target="_blank" rel="noopener">achpr.au.int</a></p></div><div><div class="sec-h"><h3>Its documents by type</h3></div>${typeBars(docs)}</div></div></section>
   <section class="band" style="padding-top:0"><div class="wrap">${grouped(docs)}</div></section>`;
 }
 function topicPage(i) {
   const t = L.topics[i]; if (!t) return notFound();
   const docs = L.docs.filter((d) => topicsOf(d).includes(+i));
   const src = t.o && t.f ? 'A topic the Commission uses, extended by this index to documents whose full text deals with it.' : t.o ? 'A topic tag the Commission uses.' : 'A topic found in the full text by this index. The Commission does not use it as a tag.';
-  return head(`<a href="#topics">Topics</a>`, t.n, `<p>${src}</p>`, `<div class="kv"><div><b>${num(t.o)}</b><span>tagged by the Commission</span></div><div><b>${num(t.f)}</b><span>added from the full text</span></div></div>`) + `<section class="band"><div class="wrap"><div class="bar" style="justify-content:space-between">${KEY}${toggles()}</div>${grouped(docs)}</div></section>`;
+  return head(`<a href="#topics">Topics</a>`, t.n, `<p>${src}</p>`, `<div class="kv">${t.o ? `<div><b>${num(t.o)}</b><span>tagged by the Commission</span></div>` : ""}${t.f ? `<div><b>${num(t.f)}</b><span>${t.o ? "added from the full text" : "found in the full text"}</span></div>` : ""}</div>`) + `<section class="band"><div class="wrap"><div class="bar" style="justify-content:space-between">${KEY}${toggles()}</div>${grouped(docs)}</div></section>`;
 }
 function typePage(k) {
   const t = L.types[k]; if (!t) return notFound();
@@ -665,7 +671,8 @@ function chipsBlock(R) {
   const named = R.filter((r) => r[5].length).length;
   const A = Object.keys(ac).map(Number).sort((a, b) => ac[b] - ac[a]);
   const C = Object.keys(sc).sort((a, b) => sc[b] - sc[a]).slice(0, 24);
-  return `<div class="sec-h"><h3>To whom</h3><span class="note">One recommendation can be addressed to several</span></div>
+  if (!A.length && !named) return `<div class="sec-h" style="margin-top:0"><h3>To whom</h3></div><p class="note">The text of these recommendations does not name who they are addressed to.</p>`;
+  return `<div class="sec-h" style="margin-top:0"><h3>To whom</h3><span class="note">One recommendation can be addressed to several</span></div>
   <div class="chips">${named ? `<button class="chip ${sstate.a.has(-1) ? 'on' : ''}" data-sa="-1">A named state <em>${num(named)}</em></button>` : ''}${A.map((a) => `<button class="chip ${sstate.a.has(a) ? 'on' : ''}" data-sa="${a}">${esc(STD.addr[a])} <em>${num(ac[a])}</em></button>`).join('')}</div>
   ${C.length ? `<div class="sec-h"><h3>States named most often</h3></div><div class="chips">${C.map((c) => `<button class="chip ${sstate.s.has(c) ? 'on' : ''}" data-ss="${c}">${flag(c, 'mini')} ${esc(L.countries[c]?.n || c)} <em>${num(sc[c])}</em></button>`).join('')}</div>` : ''}`;
 }
@@ -695,7 +702,7 @@ function stdPage(kind, i) {
   const sub = `<p>What the Commission has recommended on ${esc(name.toLowerCase().startsWith('the ') ? name : name.charAt(0).toLowerCase() + name.slice(1))}, to whom, and on the basis of which texts, read from the full text of its resolutions, concluding observations, decisions, mission and mechanism reports and soft law.</p>`;
   const kv = `<div class="kv"><div><b>${num(R.length)}</b><span>recommendations</span></div><div><b>${num(docs)}</b><span>documents</span></div><div><b>${MS.length}</b><span>standards adopted</span></div>${ys.length ? `<div><b>${Math.min(...ys)}</b><span>earliest</span></div>` : ''}</div>`;
   return head(crumb, name, sub, kv) + `<section class="band"><div class="wrap">
-  <div class="card tlcard"><div class="sec-h" style="margin-top:0"><h2>How the standard took shape</h2><span class="note">Bars: recommendations per year, by kind of document. Gold markers: the year the Commission adopted a guideline, general comment, declaration or set of principles on this subject.</span></div><div id="stl">${timeline(applyF(R), MS)}</div>${msList(MS)}</div>
+  <div class="card tlcard"><div class="sec-h" style="margin-top:0"><h2>How the standard took shape</h2><span class="note">Bars: recommendations per year, by kind of document. Gold markers: the year the Commission adopted a guideline, general comment, declaration or set of principles on this subject.</span></div><div id="stl">${timeline(applyF(R), MS)}${msList(MS)}</div></div>
   <div class="stdgrid"><div class="card"><div class="sec-h" style="margin-top:0"><h3>Texts the recommendations rely on</h3><span class="note">Dots: citations per year. Diamond: year of adoption</span></div><div id="sst">${stdRows(applyF(R), MS)}</div></div>
   <div class="card" id="sch">${chipsBlock(R)}</div></div>
   <div class="sec-h"><h2>The recommendations</h2>${kind === 'th' ? `<a class="btn ghost" href="#h-${i}">All documents on this theme</a>` : `<a class="btn ghost" href="#t-${i}">All documents on this topic</a>`}</div>

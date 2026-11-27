@@ -29,6 +29,14 @@ for k, d in enumerate(L['docs']):
     if T[d['ty']] == 'Mission Reports' and tyr: yr = tyr[-1]
     for r in R:
         t = r['t']
+        t = re.sub(r'([:;])(?=[A-Za-z0-9(])', r'\1 ', t)
+        t = re.sub(r'\s\d{1,3}\s…', ' …', t)
+        t = re.sub(r'(?<=[.;])\s+(?:[A-Z][a-z]+(?:\s[A-Z][a-z]+){0,2})\s+\d{1,3}\s*$', '', t)
+        m_ = re.search(r'\bRecommendations?\s*:\s*', t)
+        if m_ and m_.start() > 40 and len(t) - m_.end() > 40: t = t[m_.end():]
+        t = re.sub(r'\.?\s*(?:Done|Adopted|Taken|Fait)\s+(?:in|at|on|virtually|during|by)\b.*$', '.', t)
+        t = re.sub(r'\s+Hon(?:ou)?rable Commissioner\b.*$', '', t)
+        t = re.sub(r'\s{2,}', ' ', t).strip()
         sn, ar, rs = standards(t + ' ' + (r.get('lead') or ''))
         th = sorted({i for i, rx in enumerate(THRX) if rx.search(t)})
         tp = sorted({i for i, rx in TOPRX if rx.search(t)})

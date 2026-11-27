@@ -322,3 +322,9 @@ def good(r, title):
         item = t.split(' … ', 1)[1]
         if re.match(r"^\W*to the\b", item, re.I) and len(item) < 90: return False
     return True
+
+# court rules reprinted in publications
+COURT = re.compile(r"\bregistrar\b|\bthe court shall\b|rules of court|upon the instructions of the court", re.I)
+_good5 = good
+def good(r, title):
+    return _good5(r, title) and not COURT.search(r['t'][:300])
