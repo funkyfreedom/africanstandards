@@ -84,6 +84,10 @@ def main():
 
     order = sorted(written, key=lambda u: (u.count('/'), u))
     urls = ''.join(f'<url><loc>{SITE}{u}</loc></url>' for u in order)
+    # the /caselaw section is written by caselaw_build.py, which lists its pages in caselaw/sitemap.txt
+    cl = os.path.join(ROOT, 'caselaw', 'sitemap.txt')
+    if os.path.exists(cl):
+        urls += ''.join(f'<url><loc>{u.strip()}</loc></url>' for u in open(cl) if u.strip())
     open(os.path.join(ROOT, 'sitemap.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
     open(os.path.join(ROOT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
     print(f'{len(written)} pages written, sitemap.xml and robots.txt updated')

@@ -43,7 +43,12 @@ The scraped pages and PDF texts aren't published here because they are the Commi
 **5. Pages**
 - `prerender.py`: saves every view of the site as its own HTML page and writes the sitemap. This one does run from the repository alone; see the main README
 
-**6. Checks**
+**6. Caselaw** (africanstandards.org/caselaw)
+- `caselaw_extract.py`: splits the 411 decisions on communications into their numbered paragraphs, finds citations of other communications (with paragraph pinpoints) and of African instruments, and reads the violations found in each operative part
+- `caselaw_build.py`: writes the decision pages, the library, the Charter and instrument pages, the five theme pages, the citation map and the most cited provisions
+- `caselaw_check.py`: checks that every internal link resolves, that every quotation appears word for word in a source text, and that citation buttons point to the right decision
+
+**7. Checks**
 - `integrity.py`: checks every recommendation word for word against its source, plus duplicates, dates, states and citations
 - `sessions_check.py`: checks session dates against how the documents cite them
 - `layout_audit.py`: opens every route at phone and desktop widths and reports layout errors
