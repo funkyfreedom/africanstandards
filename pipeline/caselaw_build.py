@@ -131,8 +131,7 @@ TH = {t['key']: t for t in THEMES}
 
 # ---------------------------------------------------------------- html shell
 NAV = ('<a href="/standards/">Standards</a><a href="/caselaw/" class="on" aria-current="page">Caselaw</a><a href="/states/">States</a>'
-       '<a href="/topics/">Topics</a><a href="/sessions/">Sessions</a><a href="/mechanisms/">Mechanisms</a><a href="/inventory/">Inventory</a>'
-       '<a href="/about/">About</a><a href="/explore/" class="ss">Super search</a>')
+       '<a href="/topics/">Topics</a><a href="/sessions/">Sessions</a><a href="/mechanisms/">Mechanisms</a><a href="/about/">About</a><a href="/explore/" class="ss">Super search</a>')
 
 
 def page(path, title, desc, body, crumbs=None, extra_head='', scripts=('/caselaw/caselaw.js',)):
