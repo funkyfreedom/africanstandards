@@ -46,7 +46,7 @@ python3 pipeline/caselaw_check.py     # links resolve, quotations are word for w
 
 ## Hosting
 
-Static files only, nothing to build on the server. Hosted on Cloudflare Pages: framework preset "None", build command empty, build output directory `/` (the repository root). The custom domain africanstandards.org is set in the Pages project under Custom domains. Keep the site without a `404.html`: Cloudflare then sends any unknown address to the app, which says the entry is not in the record.
+Static files only, nothing to build on the server. The site runs on Cloudflare Workers and publishes itself: every push to `main` starts a Cloudflare build that runs `npx wrangler deploy` and serves the repository root as static files. The custom domain africanstandards.org is set on the Worker. This repository is the single source of what is live. Keep the site without a `404.html`: Cloudflare then sends any unknown address to the app, which says the entry is not in the record.
 
 ## Who made this, and licence
 
