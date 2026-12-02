@@ -59,4 +59,4 @@ Until then it is in the public domain:
 
 The Commission's own documents, which every entry links to, remain the Commission's.
 
-Contact: daniel.desposito@gmail.com
+Corrections and questions: https://africanstandards.org/contact/
