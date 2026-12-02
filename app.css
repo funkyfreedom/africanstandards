@@ -218,3 +218,5 @@ details.gd{border:1px solid var(--line);border-radius:var(--r);padding:4px 16px;
 }
 @media(max-width:400px){.brand b{font-size:15.5px}.ssm{padding:0 11px!important;font-size:13px!important}.brand img{width:28px;height:28px}}
 @media(max-width:330px){.brand span{display:none}}
+
+a.pdf.view{background:var(--gold);color:#1b1400;border-color:var(--gold)}

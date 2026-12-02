@@ -28,7 +28,7 @@ function docRow(d) {
   <div class="meta"><a class="tag ty" href="#y-${d.ty}">${esc(ty.n)}</a>${d.src === 'dl' ? '<span class="tag dl" title="Not on achpr.au.int; published in the ACHPR Digital Library">ACHPR Digital Library</span>' : ''}${d.o ? `<span class="tag oc">${esc(d.o)}</span>` : ''}${cs}${ss ? `<span>${ss}</span>` : ''}${ms ? `<span>${ms}</span>` : ''}</div>
   ${ths || tps ? `<div class="meta" style="margin-top:6px">${ths}${tps}</div>` : ''}
   ${d.ex ? `<p>${esc(d.ex)}</p>` : ''}
-  <div class="links">${pdfs}<a href="${esc(href(d.u))}" target="_blank" rel="noopener">${page}</a>${d.dl ? `<a href="https://achpr-library.uwazi.io/en/entity/${esc(d.dl)}" target="_blank" rel="noopener">Digital Library</a>` : ''}</div></div></article>`;
+  <div class="links">${d.h ? `<a class="pdf view" href="${esc(d.h)}" target="_blank" rel="noopener">View online</a>` : ''}${pdfs}<a href="${esc(href(d.u))}" target="_blank" rel="noopener">${page}</a>${d.dl ? `<a href="https://achpr-library.uwazi.io/en/entity/${esc(d.dl)}" target="_blank" rel="noopener">Digital Library</a>` : ''}</div></div></article>`;
 }
 
 function grouped(docs, limitPer = 12, key = 'ty') {

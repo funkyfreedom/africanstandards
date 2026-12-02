@@ -1,0 +1,24 @@
+/* View online pages */
+.doc-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.doc-actions .btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;font-weight:700;text-decoration:none;background:var(--gold);color:#1b1400}
+.doc-actions .btn.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+.doc-wrap{display:block;max-width:820px}
+.doc-wrap.has-nav{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:40px;max-width:1180px}
+.doc-nav{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;font-size:14px;border-right:1px solid var(--line);padding-right:14px}
+.doc-nav-h{font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:12px;color:var(--mute);margin:0 0 8px}
+.doc-nav ol{list-style:none;margin:0;padding:0}.doc-nav li{margin:0}
+.doc-nav a{display:block;padding:6px 8px;border-radius:8px;color:var(--ink);text-decoration:none;line-height:1.3}
+.doc-nav a:hover,.doc-nav a[aria-current]{background:var(--paper)}
+.doc-text{font-size:17px;line-height:1.7;max-width:46em}
+.doc-text h2{font-size:1.2rem;line-height:1.3;margin:2em 0 .6em;scroll-margin-top:16px}
+.doc-text p{margin:0 0 1em;scroll-margin-top:16px}
+.doc-text p:target,.doc-text h2:target{background:var(--goldbg);border-radius:6px}
+.doc-note{font-size:14px;color:var(--mute);border-left:4px solid var(--gold);padding:8px 12px;background:var(--paper);border-radius:0 8px 8px 0}
+.doc-search{margin:18px 0 26px;font-size:15px}
+.doc-search label{display:block;font-weight:700;margin-bottom:6px}
+.doc-search div{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.doc-search input{flex:1 1 220px;font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:1px solid var(--mute);border-radius:10px;background:var(--bg);color:var(--ink)}
+.doc-search button{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:18px;cursor:pointer}
+.doc-text mark{background:var(--gold);color:#1b1400;border-radius:3px}
+.doc-text mark.on{outline:3px solid var(--deep)}
+@media (max-width:860px){.doc-wrap.has-nav{grid-template-columns:minmax(0,1fr)}.doc-nav{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line);padding:0 0 12px}.doc-nav ol{max-height:40vh;overflow:auto}}
